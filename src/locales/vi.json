@@ -43,7 +43,10 @@
     "email": "Email",
     "password": "Mật khẩu",
     "full_name": "Họ và tên",
-    "confirm_password": "Xác nhận mật khẩu"
+    "confirm_password": "Xác nhận mật khẩu",
+    "gender": "Giới tính",
+    "male": "Nam",
+    "female": "Nữ"
   },
   "dashboard": {
     "title": "Bảng điều khiển sức khỏe",

@@ -16,10 +16,12 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { auth } from "@/lib/firebase";
+import { auth, db } from "@/lib/firebase";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { doc, setDoc } from "firebase/firestore";
 
 const formSchema = z
   .object({
@@ -33,6 +35,9 @@ const formSchema = z
       message: "Password must be at least 8 characters.",
     }),
     confirmPassword: z.string(),
+    gender: z.enum(["male", "female"], {
+      required_error: "You need to select a gender.",
+    }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
@@ -62,9 +67,18 @@ export default function SignupForm() {
         values.password
       );
 
-      // It's better to update profile on the user from userCredential
-      await updateProfile(userCredential.user, {
+      const user = userCredential.user;
+
+      // Update profile display name
+      await updateProfile(user, {
         displayName: values.name,
+      });
+
+      // Store user info in Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        name: values.name,
+        email: values.email,
+        gender: values.gender,
       });
 
 
@@ -133,6 +147,40 @@ export default function SignupForm() {
               <FormLabel>{t('form.confirm_password')}</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="********" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="gender"
+          render={({ field }) => (
+            <FormItem className="space-y-3">
+              <FormLabel>{t('form.gender')}</FormLabel>
+              <FormControl>
+                <RadioGroup
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                  className="flex space-x-4"
+                >
+                  <FormItem className="flex items-center space-x-2 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="male" />
+                    </FormControl>
+                    <FormLabel className="font-normal">
+                      {t('form.male')}
+                    </FormLabel>
+                  </FormItem>
+                  <FormItem className="flex items-center space-x-2 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="female" />
+                    </FormControl>
+                    <FormLabel className="font-normal">
+                      {t('form.female')}
+                    </FormLabel>
+                  </FormItem>
+                </RadioGroup>
               </FormControl>
               <FormMessage />
             </FormItem>
