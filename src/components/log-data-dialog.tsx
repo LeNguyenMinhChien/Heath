@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bed, PlusCircle, Scale, HeartPulse, Activity } from "lucide-react";
+import { Bed, PlusCircle, Scale, HeartPulse, Activity, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -23,13 +23,14 @@ import * as z from "zod";
 import { useLanguage } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-context";
 import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp, doc, updateDoc } from "firebase/firestore";
 
 const formSchema = z.object({
   heartRate: z.union([z.number().min(0), z.nan()]).optional(),
   bloodPressure: z.string().optional(),
   sleep: z.union([z.number().min(0), z.nan()]).optional(),
   weight: z.union([z.number().min(0), z.nan()]).optional(),
+  height: z.union([z.number().min(1), z.nan()]).optional(),
 });
 
 export function LogDataDialog() {
@@ -55,15 +56,32 @@ export function LogDataDialog() {
         return;
     }
 
+    const { height, ...healthMetrics } = values;
+
+    if (height && !Number.isNaN(height)) {
+      try {
+        const userDocRef = doc(db, "users", user.uid);
+        await updateDoc(userDocRef, { height });
+      } catch (error) {
+        console.error("Lỗi khi cập nhật chiều cao:", error);
+        toast({
+            variant: "destructive",
+            title: "Lỗi",
+            description: "Không thể cập nhật chiều cao của bạn. Vui lòng thử lại.",
+        });
+        return;
+      }
+    }
+
     const dataToSave: { [key: string]: any } = {
         userId: user.uid,
         createdAt: serverTimestamp(),
     };
 
     let hasData = false;
-    for (const key in values) {
-        if (Object.prototype.hasOwnProperty.call(values, key)) {
-            const value = values[key as keyof typeof values];
+    for (const key in healthMetrics) {
+        if (Object.prototype.hasOwnProperty.call(healthMetrics, key)) {
+            const value = healthMetrics[key as keyof typeof healthMetrics];
             if (value !== undefined && value !== "" && !Number.isNaN(value)) {
                 dataToSave[key] = value;
                 hasData = true;
@@ -72,11 +90,20 @@ export function LogDataDialog() {
     }
 
     if (!hasData) {
-        toast({
-            variant: "destructive",
-            title: "Không có dữ liệu",
-            description: "Vui lòng nhập ít nhất một giá trị để lưu.",
-        });
+        if (height && !Number.isNaN(height)) {
+             toast({
+                title: t('log_data.toast.height_updated_title'),
+                description: t('log_data.toast.height_updated_description'),
+            });
+            setOpen(false);
+            form.reset();
+        } else {
+            toast({
+                variant: "destructive",
+                title: "Không có dữ liệu",
+                description: "Vui lòng nhập ít nhất một giá trị để lưu.",
+            });
+        }
         return;
     }
 
@@ -190,6 +217,29 @@ export function LogDataDialog() {
                       type="number"
                       step="0.1"
                       placeholder={t('log_data.placeholder.weight')}
+                      {...field}
+                      onChange={(event) =>
+                        field.onChange(event.target.valueAsNumber)
+                      }
+                      value={Number.isNaN(field.value) ? "" : field.value ?? ""}
+                    />
+                  </FormControl>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="height"
+              render={({ field }) => (
+                <FormItem className="grid grid-cols-4 items-center gap-4">
+                  <Label className="text-right flex items-center gap-2 justify-end">
+                    <User className="h-4 w-4" /> {t('log_data.height_label')}
+                  </Label>
+                  <FormControl className="col-span-3">
+                    <Input
+                      type="number"
+                      step="0.1"
+                      placeholder={t('log_data.placeholder.height')}
                       {...field}
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)

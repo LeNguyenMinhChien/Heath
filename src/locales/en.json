@@ -90,16 +90,20 @@
     "bloodPressure_label": "Blood Pressure (mmHg)",
     "sleep_label": "Sleep (h)",
     "weight_label": "Weight (kg)",
+    "height_label": "Height (cm)",
     "save_button": "Save Log",
     "placeholder": {
       "heartRate": "e.g. 75",
       "bloodPressure": "e.g. 120/80",
       "sleep": "e.g. 8",
-      "weight": "e.g. 68.5"
+      "weight": "e.g. 68.5",
+      "height": "e.g. 175"
     },
     "toast": {
       "title": "Data Logged",
-      "description": "Your health metrics have been updated."
+      "description": "Your health metrics have been updated.",
+      "height_updated_title": "Height Updated",
+      "height_updated_description": "Your height has been successfully updated."
     }
   },
   "metric_chart": {

@@ -90,16 +90,20 @@
     "bloodPressure_label": "Huyết áp (mmHg)",
     "sleep_label": "Ngủ (h)",
     "weight_label": "Cân nặng (kg)",
+    "height_label": "Chiều cao (cm)",
     "save_button": "Lưu lại",
     "placeholder": {
       "heartRate": "ví dụ: 75",
       "bloodPressure": "ví dụ: 120/80",
       "sleep": "ví dụ: 8",
-      "weight": "ví dụ: 68.5"
+      "weight": "ví dụ: 68.5",
+      "height": "ví dụ: 175"
     },
     "toast": {
       "title": "Dữ liệu đã được ghi",
-      "description": "Các chỉ số sức khỏe của bạn đã được cập nhật."
+      "description": "Các chỉ số sức khỏe của bạn đã được cập nhật.",
+      "height_updated_title": "Đã cập nhật chiều cao",
+      "height_updated_description": "Chiều cao của bạn đã được cập nhật thành công."
     }
   },
   "metric_chart": {
