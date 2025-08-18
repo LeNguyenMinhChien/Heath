@@ -12,7 +12,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
-import { collection, query, where, orderBy, limit, onSnapshot, getDocs } from "firebase/firestore";
+import { collection, query, where, orderBy, limit, onSnapshot } from "firebase/firestore";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -75,8 +75,8 @@ export default function Dashboard() {
             const dayData = weeklyData.filter(d => d.date === day);
             return {
                 date: day,
-                steps: dayData.reduce((sum, d) => sum + d.steps, 0) || null, // Show null if no data
-                water: dayData.reduce((sum, d) => sum + d.water, 0) || null,
+                steps: dayData.length > 0 ? dayData.reduce((sum, d) => sum + d.steps, 0) : null,
+                water: dayData.length > 0 ? dayData.reduce((sum, d) => sum + d.water, 0) : null,
             };
         });
 
