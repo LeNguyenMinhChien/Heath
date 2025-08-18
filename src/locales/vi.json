@@ -114,7 +114,10 @@
     "title": "Tiến độ mục tiêu",
     "goals": {
       "walk": "Đi bộ 100km trong tháng này",
-      "weight": "Duy trì cân nặng dưới 68kg",
+      "weight_loss": "Giảm cân về mức lý tưởng",
+      "weight_gain": "Tăng cân về mức lý tưởng",
+      "weight_maintain": "Duy trì cân nặng lý tưởng",
+      "weight_loading": "Đang tính mục tiêu cân nặng...",
       "sleep": "Ngủ đủ 8 giờ đều đặn"
     }
   },

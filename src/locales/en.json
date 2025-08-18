@@ -114,7 +114,10 @@
     "title": "Goal Progress",
     "goals": {
       "walk": "Walk 100km this month",
-      "weight": "Maintain weight under 68kg",
+      "weight_loss": "Reduce weight to ideal",
+      "weight_gain": "Increase weight to ideal",
+      "weight_maintain": "Maintain ideal weight",
+      "weight_loading": "Calculating weight goal...",
       "sleep": "Consistent 8 hours sleep"
     }
   },

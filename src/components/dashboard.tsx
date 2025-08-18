@@ -12,7 +12,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
-import { collection, query, where, orderBy, onSnapshot, Timestamp, getDoc, doc } from "firebase/firestore";
+import { collection, query, where, orderBy, onSnapshot, Timestamp, doc } from "firebase/firestore";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -24,22 +24,29 @@ export default function Dashboard() {
   useEffect(() => {
     if (!user) return;
 
-    const fetchUserHeight = async () => {
-      const userDocRef = doc(db, "users", user.uid);
-      const unsub = onSnapshot(userDocRef, (doc) => {
-        if (doc.exists()) {
-          setUserHeight(doc.data().height);
-        }
-      });
-      return unsub;
-    };
-    
-    fetchUserHeight();
+    const userDocRef = doc(db, "users", user.uid);
+    const unsubUser = onSnapshot(userDocRef, (doc) => {
+      if (doc.exists()) {
+        setUserHeight(doc.data().height);
+      }
+    });
 
+    return () => unsubUser();
   }, [user]);
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || !userHeight) {
+      setChartData([
+        { date: t('days.mon'), heartRate: 0, bloodPressure: 0 },
+        { date: t('days.tue'), heartRate: 0, bloodPressure: 0 },
+        { date: t('days.wed'), heartRate: 0, bloodPressure: 0 },
+        { date: t('days.thu'), heartRate: 0, bloodPressure: 0 },
+        { date: t('days.fri'), heartRate: 0, bloodPressure: 0 },
+        { date: t('days.sat'), heartRate: 0, bloodPressure: 0 },
+        { date: t('days.sun'), heartRate: 0, bloodPressure: 0 },
+      ]);
+      return;
+    };
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -48,22 +55,13 @@ export default function Dashboard() {
     const q = query(
         collection(db, "health-metrics"),
         where("userId", "==", user.uid),
-        where("createdAt", ">=", sevenDaysAgo),
+        where("createdAt", ">=", Timestamp.fromDate(sevenDaysAgo)),
         orderBy("createdAt", "desc")
     );
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
         if (snapshot.empty) {
             setMetricsData({});
-            setChartData([
-                { date: t('days.mon'), heartRate: 0, bloodPressure: 0 },
-                { date: t('days.tue'), heartRate: 0, bloodPressure: 0 },
-                { date: t('days.wed'), heartRate: 0, bloodPressure: 0 },
-                { date: t('days.thu'), heartRate: 0, bloodPressure: 0 },
-                { date: t('days.fri'), heartRate: 0, bloodPressure: 0 },
-                { date: t('days.sat'), heartRate: 0, bloodPressure: 0 },
-                { date: t('days.sun'), heartRate: 0, bloodPressure: 0 },
-            ]);
             return;
         }
 
@@ -186,7 +184,11 @@ export default function Dashboard() {
           <MetricChart data={chartData} />
         </div>
         <div className="space-y-6 lg:col-span-2">
-          <GoalTracker />
+          <GoalTracker 
+            bmi={bmiValue} 
+            currentWeight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
+            height={userHeight}
+          />
           <MotivationalPrompt />
         </div>
       </div>
