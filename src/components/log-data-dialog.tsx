@@ -21,6 +21,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { useLanguage } from "@/contexts/language-context";
+import { useAuth } from "@/contexts/auth-context";
+import { db } from "@/lib/firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 const formSchema = z.object({
   steps: z.union([z.number().min(0), z.nan()]).optional(),
@@ -33,19 +36,63 @@ export function LogDataDialog() {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const { t } = useLanguage();
+  const { user } = useAuth();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: t('log_data.toast.title'),
-      description: t('log_data.toast.description'),
-    });
-    setOpen(false);
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!user) {
+        toast({
+            variant: "destructive",
+            title: "Lỗi",
+            description: "Bạn phải đăng nhập để ghi dữ liệu.",
+        });
+        return;
+    }
+
+    const dataToSave: { [key: string]: any } = {
+        userId: user.uid,
+        createdAt: serverTimestamp(),
+    };
+
+    let hasData = false;
+    for (const key in values) {
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+            const value = values[key as keyof typeof values];
+            if (value !== undefined && !isNaN(value)) {
+                dataToSave[key] = value;
+                hasData = true;
+            }
+        }
+    }
+
+    if (!hasData) {
+        toast({
+            variant: "destructive",
+            title: "Không có dữ liệu",
+            description: "Vui lòng nhập ít nhất một giá trị để lưu.",
+        });
+        return;
+    }
+
+    try {
+        await addDoc(collection(db, "health-metrics"), dataToSave);
+        toast({
+            title: t('log_data.toast.title'),
+            description: t('log_data.toast.description'),
+        });
+        setOpen(false);
+        form.reset();
+    } catch (error) {
+        console.error("Lỗi khi ghi dữ liệu:", error);
+        toast({
+            variant: "destructive",
+            title: "Lỗi",
+            description: "Không thể lưu dữ liệu của bạn. Vui lòng thử lại.",
+        });
+    }
   }
 
   return (

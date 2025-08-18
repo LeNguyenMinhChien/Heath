@@ -2,6 +2,7 @@
 {
   "loading": "Loading...",
   "goal": "Goal",
+  "locale_code": "en-US",
   "header": {
     "language": "Language",
     "profile": "Profile",
