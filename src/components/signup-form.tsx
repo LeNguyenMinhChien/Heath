@@ -58,9 +58,18 @@ export default function SignupForm() {
         values.email,
         values.password
       );
-      await updateProfile(userCredential.user, {
-        displayName: values.name,
-      });
+      
+      if (auth.currentUser) {
+        await updateProfile(auth.currentUser, {
+          displayName: values.name,
+        });
+      } else {
+        // This case should ideally not happen if user creation was successful
+        // but as a fallback, we can try to update the user from userCredential
+        await updateProfile(userCredential.user, {
+          displayName: values.name,
+        });
+      }
 
       toast({
         title: "Signup Successful",
