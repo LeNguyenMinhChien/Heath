@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bed, HeartPulse, Scale, Activity, Calculator } from "lucide-react";
+import { HeartPulse, Scale, Activity, Calculator, User } from "lucide-react";
 import type { HealthMetric } from "@/lib/types";
 import HealthMetricCard from "./health-metric-card";
 import MetricChart from "./metric-chart";
@@ -26,16 +26,20 @@ export default function Dashboard() {
 
     const fetchUserHeight = async () => {
       const userDocRef = doc(db, "users", user.uid);
-      const userDocSnap = await getDoc(userDocRef);
-      if (userDocSnap.exists()) {
-        setUserHeight(userDocSnap.data().height);
-      }
+      const unsub = onSnapshot(userDocRef, (doc) => {
+        if (doc.exists()) {
+          setUserHeight(doc.data().height);
+        }
+      });
+      return unsub;
     };
+    
     fetchUserHeight();
+
   }, [user]);
 
   useEffect(() => {
-    if (!user || userHeight === null) return;
+    if (!user) return;
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -69,7 +73,6 @@ export default function Dashboard() {
         const latestMetrics: Partial<Record<HealthMetric['id'], number | string>> = {
             heartRate: latestData.heartRate,
             bloodPressure: latestData.bloodPressure,
-            sleep: latestData.sleep,
             weight: latestData.weight,
         };
         
@@ -143,8 +146,8 @@ export default function Dashboard() {
   const metrics: HealthMetric[] = [
     { id: 'heartRate', name: t('dashboard.metrics.heartRate'), value: metricsData.heartRate ?? 0, unit: t('units.bpm'), goal: 75, Icon: HeartPulse },
     { id: 'bloodPressure', name: t('dashboard.metrics.bloodPressure'), value: metricsData.bloodPressure ?? '0/0', unit: t('units.mmHg'), goal: '120/80', Icon: Activity },
-    { id: 'sleep', name: t('dashboard.metrics.sleep'), value: metricsData.sleep ?? 0, unit: t('units.hours'), goal: 8, Icon: Bed },
     { id: 'weight', name: t('dashboard.metrics.weight'), value: metricsData.weight ?? 0, unit: t('units.kg'), goal: 65, Icon: Scale },
+    { id: 'height', name: t('dashboard.metrics.height'), value: userHeight ?? 0, unit: t('units.cm'), goal: 175, Icon: User },
   ];
 
   const bmiMetric: HealthMetric = {

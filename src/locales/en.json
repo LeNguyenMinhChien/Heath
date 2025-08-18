@@ -59,7 +59,7 @@
     "metrics": {
       "heartRate": "Heart Rate",
       "bloodPressure": "Blood Pressure",
-      "sleep": "Sleep",
+      "height": "Height",
       "weight": "Weight",
       "bmi": "BMI"
     }
@@ -67,7 +67,7 @@
   "units": {
     "bpm": "bpm",
     "mmHg": "mmHg",
-    "hours": "hours",
+    "cm": "cm",
     "kg": "kg",
     "km": "km",
     "days_week": "days/week",
@@ -88,14 +88,12 @@
     "description": "Enter your values for today. Any left blank won't be saved.",
     "heartRate_label": "Heart Rate (bpm)",
     "bloodPressure_label": "Blood Pressure (mmHg)",
-    "sleep_label": "Sleep (h)",
     "weight_label": "Weight (kg)",
     "height_label": "Height (cm)",
     "save_button": "Save Log",
     "placeholder": {
       "heartRate": "e.g. 75",
       "bloodPressure": "e.g. 120/80",
-      "sleep": "e.g. 8",
       "weight": "e.g. 68.5",
       "height": "e.g. 175"
     },

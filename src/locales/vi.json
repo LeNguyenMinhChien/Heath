@@ -59,7 +59,7 @@
     "metrics": {
       "heartRate": "Nhịp tim",
       "bloodPressure": "Huyết áp",
-      "sleep": "Giấc ngủ",
+      "height": "Chiều cao",
       "weight": "Cân nặng",
       "bmi": "BMI"
     }
@@ -67,7 +67,7 @@
   "units": {
     "bpm": "bpm",
     "mmHg": "mmHg",
-    "hours": "giờ",
+    "cm": "cm",
     "kg": "kg",
     "km": "km",
     "days_week": "ngày/tuần",
@@ -88,14 +88,12 @@
     "description": "Nhập các giá trị của bạn cho ngày hôm nay. Các ô trống sẽ không được lưu.",
     "heartRate_label": "Nhịp tim (bpm)",
     "bloodPressure_label": "Huyết áp (mmHg)",
-    "sleep_label": "Ngủ (h)",
     "weight_label": "Cân nặng (kg)",
     "height_label": "Chiều cao (cm)",
     "save_button": "Lưu lại",
     "placeholder": {
       "heartRate": "ví dụ: 75",
       "bloodPressure": "ví dụ: 120/80",
-      "sleep": "ví dụ: 8",
       "weight": "ví dụ: 68.5",
       "height": "ví dụ: 175"
     },

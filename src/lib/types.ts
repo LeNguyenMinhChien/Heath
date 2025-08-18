@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 
 export type HealthMetric = {
-  id: 'heartRate' | 'bloodPressure' | 'sleep' | 'weight' | 'bmi';
+  id: 'heartRate' | 'bloodPressure' | 'height' | 'weight' | 'bmi';
   name: string;
   value: number | string;
   unit: string;

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bed, PlusCircle, Scale, HeartPulse, Activity, User } from "lucide-react";
+import { PlusCircle, Scale, HeartPulse, Activity, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -28,7 +28,6 @@ import { collection, addDoc, serverTimestamp, doc, updateDoc } from "firebase/fi
 const formSchema = z.object({
   heartRate: z.union([z.number().min(0), z.nan()]).optional(),
   bloodPressure: z.string().optional(),
-  sleep: z.union([z.number().min(0), z.nan()]).optional(),
   weight: z.union([z.number().min(0), z.nan()]).optional(),
   height: z.union([z.number().min(1), z.nan()]).optional(),
 });
@@ -157,7 +156,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={Number.isNaN(field.value) ? "" : field.value ?? ""}
+                      value={Number.isNaN(field.value) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
@@ -183,29 +182,6 @@ export function LogDataDialog() {
             />
             <FormField
               control={form.control}
-              name="sleep"
-              render={({ field }) => (
-                <FormItem className="grid grid-cols-4 items-center gap-4">
-                  <Label className="text-right flex items-center gap-2 justify-end">
-                    <Bed className="h-4 w-4" /> {t('log_data.sleep_label')}
-                  </Label>
-                  <FormControl className="col-span-3">
-                    <Input
-                      type="number"
-                      step="0.1"
-                      placeholder={t('log_data.placeholder.sleep')}
-                      {...field}
-                      onChange={(event) =>
-                        field.onChange(event.target.valueAsNumber)
-                      }
-                      value={Number.isNaN(field.value) ? "" : field.value ?? ""}
-                    />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
               name="weight"
               render={({ field }) => (
                 <FormItem className="grid grid-cols-4 items-center gap-4">
@@ -221,7 +197,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={Number.isNaN(field.value) ? "" : field.value ?? ""}
+                      value={Number.isNaN(field.value) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
@@ -244,7 +220,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={Number.isNaN(field.value) ? "" : field.value ?? ""}
+                      value={Number.isNaN(field.value) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
