@@ -12,7 +12,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
-import { collection, query, where, orderBy, onSnapshot, limit } from "firebase/firestore";
+import { collection, query, where, orderBy, onSnapshot, Timestamp } from "firebase/firestore";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -23,44 +23,46 @@ export default function Dashboard() {
   useEffect(() => {
     if (!user) return;
 
-    // This query fetches the most recent document for the user to display in the metric cards.
-    const latestMetricQuery = query(
-      collection(db, "health-metrics"),
-      where("userId", "==", user.uid),
-      orderBy("createdAt", "desc"),
-      limit(1)
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+
+    const q = query(
+        collection(db, "health-metrics"),
+        where("userId", "==", user.uid),
+        where("createdAt", ">=", sevenDaysAgo),
+        orderBy("createdAt", "desc")
     );
 
-    const unsubscribeMetrics = onSnapshot(latestMetricQuery, (snapshot) => {
-      if (!snapshot.empty) {
-        const latestData = snapshot.docs[0].data();
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+        if (snapshot.empty) {
+            setMetricsData({});
+            setChartData([
+                { date: t('days.mon'), steps: 0, water: 0 },
+                { date: t('days.tue'), steps: 0, water: 0 },
+                { date: t('days.wed'), steps: 0, water: 0 },
+                { date: t('days.thu'), steps: 0, water: 0 },
+                { date: t('days.fri'), steps: 0, water: 0 },
+                { date: t('days.sat'), steps: 0, water: 0 },
+                { date: t('days.sun'), steps: 0, water: 0 },
+            ]);
+            return;
+        }
+
+        const docs = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
+        
+        // Set latest metric data
+        const latestData = docs[0];
         setMetricsData({
             steps: latestData.steps,
             water: latestData.water,
             sleep: latestData.sleep,
             weight: latestData.weight,
         });
-      } else {
-        setMetricsData({});
-      }
-    });
 
-    // This query fetches all documents from the last 7 days for the chart.
-    const sevenDaysAgo = new Date();
-    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
-    sevenDaysAgo.setHours(0, 0, 0, 0);
-
-    const chartQuery = query(
-        collection(db, "health-metrics"),
-        where("userId", "==", user.uid),
-        where("createdAt", ">=", sevenDaysAgo),
-        orderBy("createdAt", "asc")
-    );
-
-    const unsubscribeChart = onSnapshot(chartQuery, (snapshot) => {
-        const weeklyData = snapshot.docs.map(doc => {
-            const data = doc.data();
-            const date = (data.createdAt.toDate() as Date);
+        // Prepare chart data
+        const weeklyData = docs.map(data => {
+            const date = (data.createdAt as Timestamp).toDate();
             return {
                 date: date.toLocaleDateString(t('locale_code'), { weekday: 'short' }),
                 steps: data.steps || 0,
@@ -74,11 +76,10 @@ export default function Dashboard() {
             return d.toLocaleDateString(t('locale_code'), { weekday: 'short' });
         }).reverse().map(day => {
             const dayData = weeklyData.filter(d => d.date === day);
-            const entryCount = dayData.length;
-            if (entryCount > 0) {
+            if (dayData.length > 0) {
               return {
                   date: day,
-                  steps: Math.round(dayData.reduce((sum, d) => sum + d.steps, 0) / entryCount),
+                  steps: Math.round(dayData.reduce((sum, d) => sum + d.steps, 0) / dayData.length),
                   water: parseFloat(dayData.reduce((sum, d) => sum + d.water, 0).toFixed(1)),
               };
             }
@@ -89,25 +90,10 @@ export default function Dashboard() {
             };
         });
         
-        if (aggregatedData.every(d => d.steps === null && d.water === null)) {
-            setChartData([
-                { date: t('days.mon'), steps: 0, water: 0 },
-                { date: t('days.tue'), steps: 0, water: 0 },
-                { date: t('days.wed'), steps: 0, water: 0 },
-                { date: t('days.thu'), steps: 0, water: 0 },
-                { date: t('days.fri'), steps: 0, water: 0 },
-                { date: t('days.sat'), steps: 0, water: 0 },
-                { date: t('days.sun'), steps: 0, water: 0 },
-            ]);
-        } else {
-            setChartData(aggregatedData);
-        }
+        setChartData(aggregatedData);
     });
 
-    return () => {
-      unsubscribeMetrics();
-      unsubscribeChart();
-    };
+    return () => unsubscribe();
   }, [user, t]);
 
   const metrics: HealthMetric[] = [
