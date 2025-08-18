@@ -1,7 +1,7 @@
 
 "use client"
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Line, LineChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import type { ChartConfig } from "@/components/ui/chart"
@@ -33,7 +33,7 @@ export default function MetricChart({ data }: MetricChartProps) {
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
-          <BarChart accessibilityLayer data={data}>
+          <LineChart accessibilityLayer data={data}>
             <CartesianGrid vertical={false} />
             <XAxis
               dataKey="date"
@@ -41,6 +41,7 @@ export default function MetricChart({ data }: MetricChartProps) {
               tickMargin={10}
               axisLine={false}
               stroke="hsl(var(--muted-foreground))"
+              tickFormatter={(value) => value.slice(0, 3)}
             />
             <YAxis
               yAxisId="left"
@@ -56,13 +57,13 @@ export default function MetricChart({ data }: MetricChartProps) {
               axisLine={false}
             />
             <ChartTooltip
-              cursor={false}
+              cursor={true}
               content={<ChartTooltipContent indicator="dot" />}
             />
             <ChartLegend content={<ChartLegendContent />} />
-            <Bar yAxisId="left" dataKey="heartRate" fill="var(--color-heartRate)" radius={8} />
-            <Bar yAxisId="right" dataKey="bloodPressure" fill="var(--color-bloodPressure)" radius={8} />
-          </BarChart>
+            <Line yAxisId="left" type="monotone" dataKey="heartRate" stroke="var(--color-heartRate)" strokeWidth={2} dot={true} connectNulls />
+            <Line yAxisId="right" type="monotone" dataKey="bloodPressure" stroke="var(--color-bloodPressure)" strokeWidth={2} dot={true} connectNulls />
+          </LineChart>
         </ChartContainer>
       </CardContent>
     </Card>
