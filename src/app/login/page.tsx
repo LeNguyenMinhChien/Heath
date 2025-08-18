@@ -15,7 +15,7 @@ export default function LoginPage() {
       <div className="absolute top-6 left-6">
         <Link href="/" className="flex items-center gap-2">
           <Activity className="h-6 w-6 text-primary" />
-          <span className="font-headline text-xl font-bold text-primary">HealthFlow</span>
+          <span className="font-headline text-xl font-bold text-primary">Health Tracker</span>
         </Link>
       </div>
       <Card className="w-full max-w-sm">

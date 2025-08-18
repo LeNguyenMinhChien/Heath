@@ -37,7 +37,7 @@ export default function Header() {
         <Link href="/" className="flex items-center gap-2">
           <Activity className="h-6 w-6 text-primary" />
           <span className="font-headline text-xl font-bold text-primary">
-            HealthFlow
+            Health Tracker
           </span>
         </Link>
         <nav className="flex items-center gap-2">

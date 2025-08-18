@@ -8,7 +8,7 @@ import { AuthProvider } from "@/contexts/auth-context";
 import { LanguageProvider } from "@/contexts/language-context";
 
 export const metadata: Metadata = {
-  title: "HealthFlow",
+  title: "Health Tracker",
   description: "Track and manage your health daily.",
   manifest: "/manifest.json",
 };
