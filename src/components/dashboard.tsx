@@ -12,7 +12,7 @@ import { useAuth } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
-import { collection, query, where, orderBy, limit, onSnapshot } from "firebase/firestore";
+import { collection, query, where, orderBy, onSnapshot, limit } from "firebase/firestore";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -23,15 +23,15 @@ export default function Dashboard() {
   useEffect(() => {
     if (!user) return;
 
-    // Fetch latest metric for each type
-    const metricsQuery = query(
+    // This query fetches the most recent document for the user to display in the metric cards.
+    const latestMetricQuery = query(
       collection(db, "health-metrics"),
       where("userId", "==", user.uid),
       orderBy("createdAt", "desc"),
       limit(1)
     );
 
-    const unsubscribeMetrics = onSnapshot(metricsQuery, (snapshot) => {
+    const unsubscribeMetrics = onSnapshot(latestMetricQuery, (snapshot) => {
       if (!snapshot.empty) {
         const latestData = snapshot.docs[0].data();
         setMetricsData({
@@ -40,12 +40,15 @@ export default function Dashboard() {
             sleep: latestData.sleep,
             weight: latestData.weight,
         });
+      } else {
+        setMetricsData({});
       }
     });
 
-    // Fetch data for the chart (last 7 days)
+    // This query fetches all documents from the last 7 days for the chart.
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+    sevenDaysAgo.setHours(0, 0, 0, 0);
 
     const chartQuery = query(
         collection(db, "health-metrics"),
@@ -54,34 +57,39 @@ export default function Dashboard() {
         orderBy("createdAt", "asc")
     );
 
-    const unsubscribeChart = onSnapshot(chartQuery, async (snapshot) => {
+    const unsubscribeChart = onSnapshot(chartQuery, (snapshot) => {
         const weeklyData = snapshot.docs.map(doc => {
             const data = doc.data();
             const date = (data.createdAt.toDate() as Date);
-            const dayKey = date.toLocaleDateString(t('locale_code'), { weekday: 'short' });
             return {
-                date: dayKey,
+                date: date.toLocaleDateString(t('locale_code'), { weekday: 'short' }),
                 steps: data.steps || 0,
                 water: data.water || 0,
             };
         });
         
-        // This is a simplified aggregation, for a real app you might want to average or sum per day
         const aggregatedData = Array.from({ length: 7 }, (_, i) => {
             const d = new Date();
             d.setDate(d.getDate() - i);
             return d.toLocaleDateString(t('locale_code'), { weekday: 'short' });
         }).reverse().map(day => {
             const dayData = weeklyData.filter(d => d.date === day);
+            const entryCount = dayData.length;
+            if (entryCount > 0) {
+              return {
+                  date: day,
+                  steps: Math.round(dayData.reduce((sum, d) => sum + d.steps, 0) / entryCount),
+                  water: parseFloat(dayData.reduce((sum, d) => sum + d.water, 0).toFixed(1)),
+              };
+            }
             return {
                 date: day,
-                steps: dayData.length > 0 ? dayData.reduce((sum, d) => sum + d.steps, 0) : null,
-                water: dayData.length > 0 ? dayData.reduce((sum, d) => sum + d.water, 0) : null,
+                steps: null,
+                water: null,
             };
         });
-
-        // Use hardcoded days of week from locale if no data for the last 7 days
-        if(aggregatedData.every(d => d.steps === null && d.water === null)) {
+        
+        if (aggregatedData.every(d => d.steps === null && d.water === null)) {
             setChartData([
                 { date: t('days.mon'), steps: 0, water: 0 },
                 { date: t('days.tue'), steps: 0, water: 0 },
@@ -94,9 +102,7 @@ export default function Dashboard() {
         } else {
             setChartData(aggregatedData);
         }
-
     });
-
 
     return () => {
       unsubscribeMetrics();
