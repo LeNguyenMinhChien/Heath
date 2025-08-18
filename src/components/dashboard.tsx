@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bed, HeartPulse, Scale, Activity } from "lucide-react";
+import { Bed, HeartPulse, Scale, Activity, Calculator } from "lucide-react";
 import type { HealthMetric } from "@/lib/types";
 import HealthMetricCard from "./health-metric-card";
 import MetricChart from "./metric-chart";
@@ -12,16 +12,27 @@ import { useAuth } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
-import { collection, query, where, orderBy, onSnapshot, Timestamp } from "firebase/firestore";
+import { collection, query, where, orderBy, onSnapshot, Timestamp, getDoc, doc } from "firebase/firestore";
 
 export default function Dashboard() {
   const { user } = useAuth();
   const { t } = useLanguage();
   const [metricsData, setMetricsData] = useState<Partial<Record<HealthMetric['id'], number | string>>>({});
   const [chartData, setChartData] = useState<any[]>([]);
+  const [userHeight, setUserHeight] = useState<number | null>(null);
 
   useEffect(() => {
     if (!user) return;
+
+    // Fetch user height
+    const fetchUserHeight = async () => {
+      const userDocRef = doc(db, "users", user.uid);
+      const userDocSnap = await getDoc(userDocRef);
+      if (userDocSnap.exists()) {
+        setUserHeight(userDocSnap.data().height);
+      }
+    };
+    fetchUserHeight();
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -53,12 +64,22 @@ export default function Dashboard() {
         
         // Set latest metric data
         const latestData = docs[0];
-        setMetricsData({
+        const latestMetrics = {
             heartRate: latestData.heartRate,
             bloodPressure: latestData.bloodPressure,
             sleep: latestData.sleep,
             weight: latestData.weight,
-        });
+        };
+        
+        if (userHeight && latestData.weight) {
+            const heightInMeters = userHeight / 100;
+            const bmi = latestData.weight / (heightInMeters * heightInMeters);
+            (latestMetrics as any).bmi = bmi.toFixed(1);
+        } else {
+            (latestMetrics as any).bmi = 0;
+        }
+
+        setMetricsData(latestMetrics);
 
         // Prepare chart data
         const weeklyData = docs.map(data => {
@@ -95,7 +116,28 @@ export default function Dashboard() {
     });
 
     return () => unsubscribe();
-  }, [user, t]);
+  }, [user, t, userHeight]);
+  
+  let bmiCategory = "";
+  let bmiValue = 0;
+  if(typeof metricsData.bmi === 'string') {
+    bmiValue = parseFloat(metricsData.bmi);
+  } else if(typeof metricsData.bmi === 'number') {
+    bmiValue = metricsData.bmi;
+  }
+
+  if (bmiValue > 0) {
+    if (bmiValue < 18.5) {
+      bmiCategory = `(${t('bmi.underweight')})`;
+    } else if (bmiValue >= 18.5 && bmiValue <= 24.9) {
+      bmiCategory = `(${t('bmi.normal')})`;
+    } else if (bmiValue >= 25 && bmiValue <= 29.9) {
+      bmiCategory = `(${t('bmi.overweight')})`;
+    } else {
+      bmiCategory = `(${t('bmi.obese')})`;
+    }
+  }
+
 
   const metrics: HealthMetric[] = [
     { id: 'heartRate', name: t('dashboard.metrics.heartRate'), value: metricsData.heartRate ?? 0, unit: t('units.bpm'), goal: 75, Icon: HeartPulse },
@@ -103,6 +145,16 @@ export default function Dashboard() {
     { id: 'sleep', name: t('dashboard.metrics.sleep'), value: metricsData.sleep ?? 0, unit: t('units.hours'), goal: 8, Icon: Bed },
     { id: 'weight', name: t('dashboard.metrics.weight'), value: metricsData.weight ?? 0, unit: t('units.kg'), goal: 65, Icon: Scale },
   ];
+
+  const bmiMetric: HealthMetric = {
+    id: 'bmi',
+    name: t('dashboard.metrics.bmi'),
+    value: `${metricsData.bmi ?? 0}`,
+    unit: t('units.bmiUnit'),
+    goal: '18.5-24.9',
+    Icon: Calculator,
+  };
+
 
   return (
     <div className="space-y-6">
@@ -118,10 +170,11 @@ export default function Dashboard() {
         <LogDataDialog />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
         {metrics.map((metric) => (
           <HealthMetricCard key={metric.id} {...metric} />
         ))}
+        <HealthMetricCard {...bmiMetric} description={bmiCategory}/>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-5">

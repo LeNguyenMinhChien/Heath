@@ -4,7 +4,7 @@ import { Progress } from "@/components/ui/progress";
 import type { HealthMetric } from "@/lib/types";
 import { useLanguage } from "@/contexts/language-context";
 
-export default function HealthMetricCard({ name, value, unit, goal, Icon }: HealthMetric) {
+export default function HealthMetricCard({ name, value, unit, goal, Icon, description }: HealthMetric & { description?: string }) {
     const { t } = useLanguage();
     
     let progress = 0;
@@ -28,14 +28,16 @@ export default function HealthMetricCard({ name, value, unit, goal, Icon }: Heal
                 <Icon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                <div className="text-2xl font-bold">{typeof value === 'number' ? value.toLocaleString() : value}</div>
+                <div className="text-2xl font-bold">{typeof value === 'number' ? value.toLocaleString() : value} <span className="text-sm text-muted-foreground">{description}</span></div>
                 <p className="text-xs text-muted-foreground">{unit}</p>
+                { name !== 'BMI' && (
                 <div className="mt-4">
                     <Progress value={progress} aria-label={`${name} progress`} />
                     <p className="mt-2 text-xs text-muted-foreground">
                         {t('goal')}: {typeof goal === 'number' ? goal.toLocaleString() : goal} {unit}
                     </p>
                 </div>
+                )}
             </CardContent>
         </Card>
     )

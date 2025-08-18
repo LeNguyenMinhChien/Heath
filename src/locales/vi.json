@@ -47,7 +47,9 @@
     "confirm_password": "Xác nhận mật khẩu",
     "gender": "Giới tính",
     "male": "Nam",
-    "female": "Nữ"
+    "female": "Nữ",
+    "height": "Chiều cao (cm)",
+    "height_placeholder": "ví dụ: 175"
   },
   "dashboard": {
     "title": "Bảng điều khiển sức khỏe",
@@ -58,7 +60,8 @@
       "heartRate": "Nhịp tim",
       "bloodPressure": "Huyết áp",
       "sleep": "Giấc ngủ",
-      "weight": "Cân nặng"
+      "weight": "Cân nặng",
+      "bmi": "BMI"
     }
   },
   "units": {
@@ -67,7 +70,8 @@
     "hours": "giờ",
     "kg": "kg",
     "km": "km",
-    "days_week": "ngày/tuần"
+    "days_week": "ngày/tuần",
+    "bmiUnit": "kg/m²"
   },
   "days": {
     "mon": "T2",
@@ -116,5 +120,11 @@
     "title": "Gợi ý cá nhân",
     "prompt": "Bạn đang làm rất tốt với số bước chân trong tuần này! Cố gắng thêm một chút nữa để đạt được mục tiêu uống nước cho hôm nay. Tiếp tục phát huy nhé!",
     "button": "Tạo gợi ý mới"
+  },
+  "bmi": {
+    "underweight": "Thiếu cân",
+    "normal": "Bình thường",
+    "overweight": "Thừa cân",
+    "obese": "Béo phì"
   }
 }

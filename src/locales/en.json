@@ -47,7 +47,9 @@
     "confirm_password": "Confirm Password",
     "gender": "Gender",
     "male": "Male",
-    "female": "Female"
+    "female": "Female",
+    "height": "Height (cm)",
+    "height_placeholder": "e.g. 175"
   },
   "dashboard": {
     "title": "Health Dashboard",
@@ -58,7 +60,8 @@
       "heartRate": "Heart Rate",
       "bloodPressure": "Blood Pressure",
       "sleep": "Sleep",
-      "weight": "Weight"
+      "weight": "Weight",
+      "bmi": "BMI"
     }
   },
   "units": {
@@ -67,7 +70,8 @@
     "hours": "hours",
     "kg": "kg",
     "km": "km",
-    "days_week": "days/week"
+    "days_week": "days/week",
+    "bmiUnit": "kg/m²"
   },
   "days": {
     "mon": "Mon",
@@ -116,5 +120,11 @@
     "title": "Personalized Prompt",
     "prompt": "You're doing great with your steps this week! Just a little more to hit your water goal for today. Keep it up!",
     "button": "Generate New Prompt"
+  },
+  "bmi": {
+    "underweight": "Underweight",
+    "normal": "Normal",
+    "overweight": "Overweight",
+    "obese": "Obese"
   }
 }
