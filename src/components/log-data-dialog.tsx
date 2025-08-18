@@ -23,7 +23,7 @@ import * as z from "zod";
 import { useLanguage } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-context";
 import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp, doc, updateDoc } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp, doc, setDoc } from "firebase/firestore";
 
 const formSchema = z.object({
   heartRate: z.union([z.number().min(0), z.nan()]).optional(),
@@ -63,7 +63,7 @@ export function LogDataDialog() {
     if (height && !Number.isNaN(height)) {
       try {
         const userDocRef = doc(db, "users", user.uid);
-        await updateDoc(userDocRef, { height });
+        await setDoc(userDocRef, { height }, { merge: true });
       } catch (error) {
         console.error("Lỗi khi cập nhật chiều cao:", error);
         toast({
