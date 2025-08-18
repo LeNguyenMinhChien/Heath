@@ -24,7 +24,6 @@ export default function Dashboard() {
   useEffect(() => {
     if (!user) return;
 
-    // Fetch user height
     const fetchUserHeight = async () => {
       const userDocRef = doc(db, "users", user.uid);
       const userDocSnap = await getDoc(userDocRef);
@@ -33,6 +32,10 @@ export default function Dashboard() {
       }
     };
     fetchUserHeight();
+  }, [user]);
+
+  useEffect(() => {
+    if (!user || userHeight === null) return;
 
     const sevenDaysAgo = new Date();
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
@@ -62,9 +65,8 @@ export default function Dashboard() {
 
         const docs = snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }));
         
-        // Set latest metric data
         const latestData = docs[0];
-        const latestMetrics = {
+        const latestMetrics: Partial<Record<HealthMetric['id'], number | string>> = {
             heartRate: latestData.heartRate,
             bloodPressure: latestData.bloodPressure,
             sleep: latestData.sleep,
@@ -74,14 +76,13 @@ export default function Dashboard() {
         if (userHeight && latestData.weight) {
             const heightInMeters = userHeight / 100;
             const bmi = latestData.weight / (heightInMeters * heightInMeters);
-            (latestMetrics as any).bmi = bmi.toFixed(1);
+            latestMetrics.bmi = bmi.toFixed(1);
         } else {
-            (latestMetrics as any).bmi = 0;
+            latestMetrics.bmi = '0';
         }
 
         setMetricsData(latestMetrics);
 
-        // Prepare chart data
         const weeklyData = docs.map(data => {
             const date = (data.createdAt as Timestamp).toDate();
             const bloodPressureSystolic = data.bloodPressure ? parseInt(data.bloodPressure.split('/')[0], 10) : 0;
@@ -101,8 +102,8 @@ export default function Dashboard() {
             if (dayData.length > 0) {
               return {
                   date: day,
-                  heartRate: Math.round(dayData.reduce((sum, d) => sum + d.heartRate, 0) / dayData.length),
-                  bloodPressure: Math.round(dayData.reduce((sum, d) => sum + d.bloodPressure, 0) / dayData.length),
+                  heartRate: Math.round(dayData.reduce((sum, d) => sum + (d.heartRate || 0), 0) / dayData.length),
+                  bloodPressure: Math.round(dayData.reduce((sum, d) => sum + (d.bloodPressure || 0), 0) / dayData.length),
               };
             }
             return {
@@ -116,7 +117,7 @@ export default function Dashboard() {
     });
 
     return () => unsubscribe();
-  }, [user, t, userHeight]);
+  }, [user, userHeight, t]);
   
   let bmiCategory = "";
   let bmiValue = 0;
