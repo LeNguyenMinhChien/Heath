@@ -1,11 +1,11 @@
 import type { LucideIcon } from "lucide-react";
 
 export type HealthMetric = {
-  id: 'steps' | 'water' | 'sleep' | 'weight';
+  id: 'heartRate' | 'bloodPressure' | 'sleep' | 'weight';
   name: string;
-  value: number;
+  value: number | string;
   unit: string;
-  goal: number;
+  goal: number | string;
   Icon: LucideIcon;
 };
 
@@ -19,5 +19,5 @@ export type Goal = {
 
 export type ChartData = {
   date: string;
-  [key: string]: string | number;
+  [key: string]: string | number | null;
 };

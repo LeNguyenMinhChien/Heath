@@ -55,15 +55,15 @@
     "user": "người dùng",
     "summary": "Đây là bản tóm tắt sức khỏe của bạn cho ngày hôm nay.",
     "metrics": {
-      "steps": "Số bước chân",
-      "water": "Lượng nước uống",
+      "heartRate": "Nhịp tim",
+      "bloodPressure": "Huyết áp",
       "sleep": "Giấc ngủ",
       "weight": "Cân nặng"
     }
   },
   "units": {
-    "steps": "bước",
-    "liters": "lít",
+    "bpm": "bpm",
+    "mmHg": "mmHg",
     "hours": "giờ",
     "kg": "kg",
     "km": "km",
@@ -82,13 +82,14 @@
     "button": "Ghi dữ liệu",
     "title": "Ghi dữ liệu sức khỏe hàng ngày của bạn",
     "description": "Nhập các giá trị của bạn cho ngày hôm nay. Các ô trống sẽ không được lưu.",
-    "water_label": "Nước (L)",
+    "heartRate_label": "Nhịp tim (bpm)",
+    "bloodPressure_label": "Huyết áp (mmHg)",
     "sleep_label": "Ngủ (h)",
     "weight_label": "Cân nặng (kg)",
     "save_button": "Lưu lại",
     "placeholder": {
-      "steps": "ví dụ: 10000",
-      "water": "ví dụ: 2.5",
+      "heartRate": "ví dụ: 75",
+      "bloodPressure": "ví dụ: 120/80",
       "sleep": "ví dụ: 8",
       "weight": "ví dụ: 68.5"
     },
@@ -99,8 +100,9 @@
   },
   "metric_chart": {
     "title": "Hoạt động hàng tuần",
-    "description": "Số bước chân và lượng nước uống của bạn trong 7 ngày qua.",
-    "water_label": "Nước (L)"
+    "description": "Nhịp tim và huyết áp của bạn trong 7 ngày qua.",
+    "heartRate_label": "Nhịp tim (bpm)",
+    "bloodPressure_label": "Tâm thu (mmHg)"
   },
   "goal_tracker": {
     "title": "Tiến độ mục tiêu",

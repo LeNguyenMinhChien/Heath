@@ -55,15 +55,15 @@
     "user": "user",
     "summary": "Here's your health summary for today.",
     "metrics": {
-      "steps": "Steps",
-      "water": "Water Intake",
+      "heartRate": "Heart Rate",
+      "bloodPressure": "Blood Pressure",
       "sleep": "Sleep",
       "weight": "Weight"
     }
   },
   "units": {
-    "steps": "steps",
-    "liters": "liters",
+    "bpm": "bpm",
+    "mmHg": "mmHg",
     "hours": "hours",
     "kg": "kg",
     "km": "km",
@@ -82,13 +82,14 @@
     "button": "Log Data",
     "title": "Log Your Daily Health Data",
     "description": "Enter your values for today. Any left blank won't be saved.",
-    "water_label": "Water (L)",
+    "heartRate_label": "Heart Rate (bpm)",
+    "bloodPressure_label": "Blood Pressure (mmHg)",
     "sleep_label": "Sleep (h)",
     "weight_label": "Weight (kg)",
     "save_button": "Save Log",
     "placeholder": {
-      "steps": "e.g. 10000",
-      "water": "e.g. 2.5",
+      "heartRate": "e.g. 75",
+      "bloodPressure": "e.g. 120/80",
       "sleep": "e.g. 8",
       "weight": "e.g. 68.5"
     },
@@ -99,8 +100,9 @@
   },
   "metric_chart": {
     "title": "Weekly Activity",
-    "description": "Your steps and water intake over the last 7 days.",
-    "water_label": "Water (L)"
+    "description": "Your heart rate and blood pressure over the last 7 days.",
+    "heartRate_label": "Heart Rate (bpm)",
+    "bloodPressure_label": "Systolic (mmHg)"
   },
   "goal_tracker": {
     "title": "Goal Progress",

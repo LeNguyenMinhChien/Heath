@@ -6,7 +6,20 @@ import { useLanguage } from "@/contexts/language-context";
 
 export default function HealthMetricCard({ name, value, unit, goal, Icon }: HealthMetric) {
     const { t } = useLanguage();
-    const progress = Math.min((value / goal) * 100, 100);
+    
+    let progress = 0;
+    if (typeof value === 'number' && typeof goal === 'number' && goal > 0) {
+        progress = Math.min((value / goal) * 100, 100);
+    } else if (typeof value === 'string' && typeof goal === 'string') {
+        const [systolic, diastolic] = value.split('/').map(Number);
+        const [goalSystolic, goalDiastolic] = goal.split('/').map(Number);
+        if (!isNaN(systolic) && !isNaN(diastolic) && !isNaN(goalSystolic) && !isNaN(goalDiastolic)) {
+            const systolicProgress = (goalSystolic / systolic) * 50;
+            const diastolicProgress = (goalDiastolic / diastolic) * 50;
+            progress = Math.min(systolicProgress + diastolicProgress, 100);
+        }
+    }
+
 
     return (
         <Card>
@@ -15,12 +28,12 @@ export default function HealthMetricCard({ name, value, unit, goal, Icon }: Heal
                 <Icon className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-                <div className="text-2xl font-bold">{value.toLocaleString()}</div>
+                <div className="text-2xl font-bold">{typeof value === 'number' ? value.toLocaleString() : value}</div>
                 <p className="text-xs text-muted-foreground">{unit}</p>
                 <div className="mt-4">
                     <Progress value={progress} aria-label={`${name} progress`} />
                     <p className="mt-2 text-xs text-muted-foreground">
-                        {t('goal')}: {goal.toLocaleString()} {unit}
+                        {t('goal')}: {typeof goal === 'number' ? goal.toLocaleString() : goal} {unit}
                     </p>
                 </div>
             </CardContent>

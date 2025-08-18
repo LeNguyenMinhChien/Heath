@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Bed, Footprints, GlassWater, Scale } from "lucide-react";
+import { Bed, HeartPulse, Scale, Activity } from "lucide-react";
 import type { HealthMetric } from "@/lib/types";
 import HealthMetricCard from "./health-metric-card";
 import MetricChart from "./metric-chart";
@@ -17,7 +17,7 @@ import { collection, query, where, orderBy, onSnapshot, Timestamp } from "fireba
 export default function Dashboard() {
   const { user } = useAuth();
   const { t } = useLanguage();
-  const [metricsData, setMetricsData] = useState<Partial<Record<HealthMetric['id'], number>>>({});
+  const [metricsData, setMetricsData] = useState<Partial<Record<HealthMetric['id'], number | string>>>({});
   const [chartData, setChartData] = useState<any[]>([]);
 
   useEffect(() => {
@@ -38,13 +38,13 @@ export default function Dashboard() {
         if (snapshot.empty) {
             setMetricsData({});
             setChartData([
-                { date: t('days.mon'), steps: 0, water: 0 },
-                { date: t('days.tue'), steps: 0, water: 0 },
-                { date: t('days.wed'), steps: 0, water: 0 },
-                { date: t('days.thu'), steps: 0, water: 0 },
-                { date: t('days.fri'), steps: 0, water: 0 },
-                { date: t('days.sat'), steps: 0, water: 0 },
-                { date: t('days.sun'), steps: 0, water: 0 },
+                { date: t('days.mon'), heartRate: 0, bloodPressure: 0 },
+                { date: t('days.tue'), heartRate: 0, bloodPressure: 0 },
+                { date: t('days.wed'), heartRate: 0, bloodPressure: 0 },
+                { date: t('days.thu'), heartRate: 0, bloodPressure: 0 },
+                { date: t('days.fri'), heartRate: 0, bloodPressure: 0 },
+                { date: t('days.sat'), heartRate: 0, bloodPressure: 0 },
+                { date: t('days.sun'), heartRate: 0, bloodPressure: 0 },
             ]);
             return;
         }
@@ -54,8 +54,8 @@ export default function Dashboard() {
         // Set latest metric data
         const latestData = docs[0];
         setMetricsData({
-            steps: latestData.steps,
-            water: latestData.water,
+            heartRate: latestData.heartRate,
+            bloodPressure: latestData.bloodPressure,
             sleep: latestData.sleep,
             weight: latestData.weight,
         });
@@ -63,10 +63,11 @@ export default function Dashboard() {
         // Prepare chart data
         const weeklyData = docs.map(data => {
             const date = (data.createdAt as Timestamp).toDate();
+            const bloodPressureSystolic = data.bloodPressure ? parseInt(data.bloodPressure.split('/')[0], 10) : 0;
             return {
                 date: date.toLocaleDateString(t('locale_code'), { weekday: 'short' }),
-                steps: data.steps || 0,
-                water: data.water || 0,
+                heartRate: data.heartRate || 0,
+                bloodPressure: bloodPressureSystolic,
             };
         });
         
@@ -79,14 +80,14 @@ export default function Dashboard() {
             if (dayData.length > 0) {
               return {
                   date: day,
-                  steps: Math.round(dayData.reduce((sum, d) => sum + d.steps, 0) / dayData.length),
-                  water: parseFloat(dayData.reduce((sum, d) => sum + d.water, 0).toFixed(1)),
+                  heartRate: Math.round(dayData.reduce((sum, d) => sum + d.heartRate, 0) / dayData.length),
+                  bloodPressure: Math.round(dayData.reduce((sum, d) => sum + d.bloodPressure, 0) / dayData.length),
               };
             }
             return {
                 date: day,
-                steps: null,
-                water: null,
+                heartRate: null,
+                bloodPressure: null,
             };
         });
         
@@ -97,8 +98,8 @@ export default function Dashboard() {
   }, [user, t]);
 
   const metrics: HealthMetric[] = [
-    { id: 'steps', name: t('dashboard.metrics.steps'), value: metricsData.steps ?? 0, unit: t('units.steps'), goal: 10000, Icon: Footprints },
-    { id: 'water', name: t('dashboard.metrics.water'), value: metricsData.water ?? 0, unit: t('units.liters'), goal: 2.5, Icon: GlassWater },
+    { id: 'heartRate', name: t('dashboard.metrics.heartRate'), value: metricsData.heartRate ?? 0, unit: t('units.bpm'), goal: 75, Icon: HeartPulse },
+    { id: 'bloodPressure', name: t('dashboard.metrics.bloodPressure'), value: metricsData.bloodPressure ?? '0/0', unit: t('units.mmHg'), goal: '120/80', Icon: Activity },
     { id: 'sleep', name: t('dashboard.metrics.sleep'), value: metricsData.sleep ?? 0, unit: t('units.hours'), goal: 8, Icon: Bed },
     { id: 'weight', name: t('dashboard.metrics.weight'), value: metricsData.weight ?? 0, unit: t('units.kg'), goal: 65, Icon: Scale },
   ];
