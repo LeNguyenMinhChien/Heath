@@ -1,20 +1,26 @@
+
+"use client";
+
 import { Target } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-
-const goals = [
-  { name: "Walk 100km this month", current: 45, target: 100, unit: "km" },
-  { name: "Maintain weight under 68kg", current: 68.5, target: 68, unit: "kg", reverse: true },
-  { name: "Consistent 8 hours sleep", current: 5, target: 7, unit: "days/week" },
-];
+import { useLanguage } from "@/contexts/language-context";
 
 export default function GoalTracker() {
+  const { t } = useLanguage();
+
+  const goals = [
+    { name: t('goal_tracker.goals.walk'), current: 45, target: 100, unit: t('units.km') },
+    { name: t('goal_tracker.goals.weight'), current: 68.5, target: 68, unit: t('units.kg'), reverse: true },
+    { name: t('goal_tracker.goals.sleep'), current: 5, target: 7, unit: t('units.days_week') },
+  ];
+
   return (
     <Card>
       <CardHeader>
         <div className="flex items-center gap-2">
           <Target className="h-5 w-5 text-primary" />
-          <CardTitle>Goal Progress</CardTitle>
+          <CardTitle>{t('goal_tracker.title')}</CardTitle>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">

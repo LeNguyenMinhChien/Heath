@@ -1,3 +1,4 @@
+
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -18,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { auth } from "@/lib/firebase";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
 import { useRouter } from "next/navigation";
+import { useLanguage } from "@/contexts/language-context";
 
 const formSchema = z
   .object({
@@ -40,6 +42,7 @@ const formSchema = z
 export default function SignupForm() {
   const { toast } = useToast();
   const router = useRouter();
+  const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -58,30 +61,24 @@ export default function SignupForm() {
         values.email,
         values.password
       );
-      
-      if (auth.currentUser) {
-        await updateProfile(auth.currentUser, {
-          displayName: values.name,
-        });
-      } else {
-        // This case should ideally not happen if user creation was successful
-        // but as a fallback, we can try to update the user from userCredential
-        await updateProfile(userCredential.user, {
-          displayName: values.name,
-        });
-      }
+
+      // It's better to update profile on the user from userCredential
+      await updateProfile(userCredential.user, {
+        displayName: values.name,
+      });
+
 
       toast({
-        title: "Signup Successful",
-        description: "Your account has been created.",
+        title: t('signup.toast.success_title'),
+        description: t('signup.toast.success_description'),
       });
       router.push("/");
     } catch (error: any) {
       console.error("Signup error:", error);
       toast({
         variant: "destructive",
-        title: "Signup Failed",
-        description: error.message || "An unexpected error occurred.",
+        title: t('signup.toast.error_title'),
+        description: error.message || t('signup.toast.error_description'),
       });
     }
   }
@@ -94,7 +91,7 @@ export default function SignupForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>{t('form.full_name')}</FormLabel>
               <FormControl>
                 <Input placeholder="Jane Doe" {...field} />
               </FormControl>
@@ -107,7 +104,7 @@ export default function SignupForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>{t('form.email')}</FormLabel>
               <FormControl>
                 <Input placeholder="name@example.com" {...field} />
               </FormControl>
@@ -120,7 +117,7 @@ export default function SignupForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>{t('form.password')}</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="********" {...field} />
               </FormControl>
@@ -133,7 +130,7 @@ export default function SignupForm() {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Confirm Password</FormLabel>
+              <FormLabel>{t('form.confirm_password')}</FormLabel>
               <FormControl>
                 <Input type="password" placeholder="********" {...field} />
               </FormControl>
@@ -142,12 +139,12 @@ export default function SignupForm() {
           )}
         />
         <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>
-          {form.formState.isSubmitting ? "Signing up..." : "Sign Up"}
+          {form.formState.isSubmitting ? t('signup.signing_up') : t('signup.sign_up_button')}
         </Button>
         <div className="mt-4 text-center text-sm">
-          Already have an account?{" "}
+          {t('signup.have_account')}{" "}
           <Link href="/login" className="underline text-primary">
-            Log in
+            {t('signup.log_in_link')}
           </Link>
         </div>
       </form>

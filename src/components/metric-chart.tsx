@@ -1,31 +1,35 @@
+
 "use client"
 
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "@/components/ui/chart"
 import type { ChartConfig } from "@/components/ui/chart"
-
-const chartConfig = {
-  steps: {
-    label: "Steps",
-    color: "hsl(var(--primary))",
-  },
-  water: {
-    label: "Water (L)",
-    color: "hsl(var(--accent))",
-  },
-} satisfies ChartConfig
+import { useLanguage } from "@/contexts/language-context"
 
 type MetricChartProps = {
   data: any[];
 };
 
 export default function MetricChart({ data }: MetricChartProps) {
+  const { t } = useLanguage();
+
+  const chartConfig = {
+    steps: {
+      label: t('dashboard.metrics.steps'),
+      color: "hsl(var(--primary))",
+    },
+    water: {
+      label: t('metric_chart.water_label'),
+      color: "hsl(var(--accent))",
+    },
+  } satisfies ChartConfig
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Weekly Activity</CardTitle>
-        <CardDescription>Your steps and water intake over the last 7 days.</CardDescription>
+        <CardTitle>{t('metric_chart.title')}</CardTitle>
+        <CardDescription>{t('metric_chart.description')}</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig} className="min-h-[300px] w-full">

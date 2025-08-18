@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Bed, Footprints, GlassWater, PlusCircle, Scale } from "lucide-react";
@@ -19,6 +20,7 @@ import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import { useLanguage } from "@/contexts/language-context";
 
 const formSchema = z.object({
   steps: z.union([z.number().min(0), z.nan()]).optional(),
@@ -30,6 +32,7 @@ const formSchema = z.object({
 export function LogDataDialog() {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -38,8 +41,8 @@ export function LogDataDialog() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "Data Logged",
-      description: "Your health metrics have been updated.",
+      title: t('log_data.toast.title'),
+      description: t('log_data.toast.description'),
     });
     setOpen(false);
     form.reset();
@@ -49,14 +52,14 @@ export function LogDataDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button>
-          <PlusCircle className="mr-2 h-4 w-4" /> Log Data
+          <PlusCircle className="mr-2 h-4 w-4" /> {t('log_data.button')}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Log Your Daily Health Data</DialogTitle>
+          <DialogTitle>{t('log_data.title')}</DialogTitle>
           <DialogDescription>
-            Enter your values for today. Any left blank won&apos;t be saved.
+            {t('log_data.description')}
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -67,12 +70,12 @@ export function LogDataDialog() {
               render={({ field }) => (
                 <FormItem className="grid grid-cols-4 items-center gap-4">
                   <Label className="text-right flex items-center gap-2 justify-end">
-                    <Footprints className="h-4 w-4" /> Steps
+                    <Footprints className="h-4 w-4" /> {t('dashboard.metrics.steps')}
                   </Label>
                   <FormControl className="col-span-3">
                     <Input
                       type="number"
-                      placeholder="e.g. 10000"
+                      placeholder={t('log_data.placeholder.steps')}
                       {...field}
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
@@ -89,13 +92,13 @@ export function LogDataDialog() {
               render={({ field }) => (
                 <FormItem className="grid grid-cols-4 items-center gap-4">
                   <Label className="text-right flex items-center gap-2 justify-end">
-                    <GlassWater className="h-4 w-4" /> Water (L)
+                    <GlassWater className="h-4 w-4" /> {t('log_data.water_label')}
                   </Label>
                   <FormControl className="col-span-3">
                     <Input
                       type="number"
                       step="0.1"
-                      placeholder="e.g. 2.5"
+                      placeholder={t('log_data.placeholder.water')}
                       {...field}
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
@@ -112,13 +115,13 @@ export function LogDataDialog() {
               render={({ field }) => (
                 <FormItem className="grid grid-cols-4 items-center gap-4">
                   <Label className="text-right flex items-center gap-2 justify-end">
-                    <Bed className="h-4 w-4" /> Sleep (h)
+                    <Bed className="h-4 w-4" /> {t('log_data.sleep_label')}
                   </Label>
                   <FormControl className="col-span-3">
                     <Input
                       type="number"
                       step="0.1"
-                      placeholder="e.g. 8"
+                      placeholder={t('log_data.placeholder.sleep')}
                       {...field}
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
@@ -135,13 +138,13 @@ export function LogDataDialog() {
               render={({ field }) => (
                 <FormItem className="grid grid-cols-4 items-center gap-4">
                   <Label className="text-right flex items-center gap-2 justify-end">
-                    <Scale className="h-4 w-4" /> Weight (kg)
+                    <Scale className="h-4 w-4" /> {t('log_data.weight_label')}
                   </Label>
                   <FormControl className="col-span-3">
                     <Input
                       type="number"
                       step="0.1"
-                      placeholder="e.g. 68.5"
+                      placeholder={t('log_data.placeholder.weight')}
                       {...field}
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
@@ -153,7 +156,7 @@ export function LogDataDialog() {
               )}
             />
             <DialogFooter>
-              <Button type="submit">Save Log</Button>
+              <Button type="submit">{t('log_data.save_button')}</Button>
             </DialogFooter>
           </form>
         </Form>

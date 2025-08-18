@@ -1,0 +1,113 @@
+
+{
+  "loading": "Đang tải...",
+  "goal": "Mục tiêu",
+  "header": {
+    "language": "Ngôn ngữ",
+    "profile": "Hồ sơ",
+    "settings": "Cài đặt",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập",
+    "signup": "Đăng ký"
+  },
+  "login": {
+    "title": "Chào mừng trở lại",
+    "description": "Nhập thông tin của bạn để truy cập bảng điều khiển.",
+    "logging_in": "Đang đăng nhập...",
+    "log_in_button": "Đăng nhập",
+    "no_account": "Chưa có tài khoản?",
+    "sign_up_link": "Đăng ký",
+    "toast": {
+      "success_title": "Đăng nhập thành công",
+      "success_description": "Chào mừng quay trở lại!",
+      "error_title": "Đăng nhập thất bại",
+      "error_description": "Đã xảy ra lỗi không mong muốn."
+    }
+  },
+  "signup": {
+    "title": "Tạo tài khoản của bạn",
+    "description": "Bắt đầu hành trình đến một lối sống lành mạnh hơn ngay hôm nay.",
+    "signing_up": "Đang đăng ký...",
+    "sign_up_button": "Đăng ký",
+    "have_account": "Đã có tài khoản?",
+    "log_in_link": "Đăng nhập",
+    "toast": {
+      "success_title": "Đăng ký thành công",
+      "success_description": "Tài khoản của bạn đã được tạo.",
+      "error_title": "Đăng ký thất bại",
+      "error_description": "Đã xảy ra lỗi không mong muốn."
+    }
+  },
+  "form": {
+    "email": "Email",
+    "password": "Mật khẩu",
+    "full_name": "Họ và tên",
+    "confirm_password": "Xác nhận mật khẩu"
+  },
+  "dashboard": {
+    "title": "Bảng điều khiển sức khỏe",
+    "welcome": "Chào mừng quay trở lại,",
+    "user": "người dùng",
+    "summary": "Đây là bản tóm tắt sức khỏe của bạn cho ngày hôm nay.",
+    "metrics": {
+      "steps": "Số bước chân",
+      "water": "Lượng nước uống",
+      "sleep": "Giấc ngủ",
+      "weight": "Cân nặng"
+    }
+  },
+  "units": {
+    "steps": "bước",
+    "liters": "lít",
+    "hours": "giờ",
+    "kg": "kg",
+    "km": "km",
+    "days_week": "ngày/tuần"
+  },
+  "days": {
+    "mon": "T2",
+    "tue": "T3",
+    "wed": "T4",
+    "thu": "T5",
+    "fri": "T6",
+    "sat": "T7",
+    "sun": "CN"
+  },
+  "log_data": {
+    "button": "Ghi dữ liệu",
+    "title": "Ghi dữ liệu sức khỏe hàng ngày của bạn",
+    "description": "Nhập các giá trị của bạn cho ngày hôm nay. Các ô trống sẽ không được lưu.",
+    "water_label": "Nước (L)",
+    "sleep_label": "Ngủ (h)",
+    "weight_label": "Cân nặng (kg)",
+    "save_button": "Lưu lại",
+    "placeholder": {
+      "steps": "ví dụ: 10000",
+      "water": "ví dụ: 2.5",
+      "sleep": "ví dụ: 8",
+      "weight": "ví dụ: 68.5"
+    },
+    "toast": {
+      "title": "Dữ liệu đã được ghi",
+      "description": "Các chỉ số sức khỏe của bạn đã được cập nhật."
+    }
+  },
+  "metric_chart": {
+    "title": "Hoạt động hàng tuần",
+    "description": "Số bước chân và lượng nước uống của bạn trong 7 ngày qua.",
+    "water_label": "Nước (L)"
+  },
+  "goal_tracker": {
+    "title": "Tiến độ mục tiêu",
+    "goals": {
+      "walk": "Đi bộ 100km trong tháng này",
+      "weight": "Duy trì cân nặng dưới 68kg",
+      "sleep": "Ngủ đủ 8 giờ đều đặn"
+    }
+  },
+  "motivation": {
+    "title": "Gợi ý cá nhân",
+    "prompt": "Bạn đang làm rất tốt với số bước chân trong tuần này! Cố gắng thêm một chút nữa để đạt được mục tiêu uống nước cho hôm nay. Tiếp tục phát huy nhé!",
+    "button": "Tạo gợi ý mới"
+  }
+}

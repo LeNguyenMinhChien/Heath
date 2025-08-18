@@ -1,3 +1,6 @@
+
+"use client";
+
 import { Bed, Footprints, GlassWater, Scale } from "lucide-react";
 import type { HealthMetric } from "@/lib/types";
 import HealthMetricCard from "./health-metric-card";
@@ -6,36 +9,38 @@ import GoalTracker from "./goal-tracker";
 import MotivationalPrompt from "./motivational-prompt";
 import { LogDataDialog } from "./log-data-dialog";
 import { useAuth } from "@/contexts/auth-context";
-
-const metrics: HealthMetric[] = [
-  { id: 'steps', name: "Steps", value: 6543, unit: "steps", goal: 10000, Icon: Footprints },
-  { id: 'water', name: "Water Intake", value: 1.5, unit: "liters", goal: 2.5, Icon: GlassWater },
-  { id: 'sleep', name: "Sleep", value: 7.2, unit: "hours", goal: 8, Icon: Bed },
-  { id: 'weight', name: "Weight", value: 68.5, unit: "kg", goal: 65, Icon: Scale },
-];
-
-const chartData = [
-  { date: "Mon", steps: 8000, water: 2.1 },
-  { date: "Tue", steps: 7500, water: 1.8 },
-  { date: "Wed", steps: 10200, water: 2.5 },
-  { date: "Thu", steps: 9800, water: 2.2 },
-  { date: "Fri", steps: 12500, water: 2.8 },
-  { date: "Sat", steps: 14000, water: 3.0 },
-  { date: "Sun", steps: 6543, water: 1.5 },
-];
+import { useLanguage } from "@/contexts/language-context";
 
 export default function Dashboard() {
   const { user } = useAuth();
+  const { t } = useLanguage();
+
+  const metrics: HealthMetric[] = [
+    { id: 'steps', name: t('dashboard.metrics.steps'), value: 6543, unit: t('units.steps'), goal: 10000, Icon: Footprints },
+    { id: 'water', name: t('dashboard.metrics.water'), value: 1.5, unit: t('units.liters'), goal: 2.5, Icon: GlassWater },
+    { id: 'sleep', name: t('dashboard.metrics.sleep'), value: 7.2, unit: t('units.hours'), goal: 8, Icon: Bed },
+    { id: 'weight', name: t('dashboard.metrics.weight'), value: 68.5, unit: t('units.kg'), goal: 65, Icon: Scale },
+  ];
+
+  const chartData = [
+    { date: t('days.mon'), steps: 8000, water: 2.1 },
+    { date: t('days.tue'), steps: 7500, water: 1.8 },
+    { date: t('days.wed'), steps: 10200, water: 2.5 },
+    { date: t('days.thu'), steps: 9800, water: 2.2 },
+    { date: t('days.fri'), steps: 12500, water: 2.8 },
+    { date: t('days.sat'), steps: 14000, water: 3.0 },
+    { date: t('days.sun'), steps: 6543, water: 1.5 },
+  ];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight font-headline">
-            Health Dashboard
+            {t('dashboard.title')}
           </h1>
           <p className="text-muted-foreground">
-            Welcome back, {user?.displayName ?? 'user'}! Here&apos;s your health summary for today.
+            {t('dashboard.welcome')} {user?.displayName ?? t('dashboard.user')}! {t('dashboard.summary')}
           </p>
         </div>
         <LogDataDialog />

@@ -1,8 +1,11 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import type { HealthMetric } from "@/lib/types";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function HealthMetricCard({ name, value, unit, goal, Icon }: HealthMetric) {
+    const { t } = useLanguage();
     const progress = Math.min((value / goal) * 100, 100);
 
     return (
@@ -17,7 +20,7 @@ export default function HealthMetricCard({ name, value, unit, goal, Icon }: Heal
                 <div className="mt-4">
                     <Progress value={progress} aria-label={`${name} progress`} />
                     <p className="mt-2 text-xs text-muted-foreground">
-                        Goal: {goal.toLocaleString()} {unit}
+                        {t('goal')}: {goal.toLocaleString()} {unit}
                     </p>
                 </div>
             </CardContent>

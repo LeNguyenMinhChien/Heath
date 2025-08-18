@@ -1,0 +1,113 @@
+
+{
+  "loading": "Loading...",
+  "goal": "Goal",
+  "header": {
+    "language": "Language",
+    "profile": "Profile",
+    "settings": "Settings",
+    "logout": "Log out",
+    "login": "Log In",
+    "signup": "Sign Up"
+  },
+  "login": {
+    "title": "Welcome Back",
+    "description": "Enter your credentials to access your dashboard.",
+    "logging_in": "Logging in...",
+    "log_in_button": "Log In",
+    "no_account": "Don't have an account?",
+    "sign_up_link": "Sign up",
+    "toast": {
+      "success_title": "Login Successful",
+      "success_description": "Welcome back!",
+      "error_title": "Login Failed",
+      "error_description": "An unexpected error occurred."
+    }
+  },
+  "signup": {
+    "title": "Create your Account",
+    "description": "Start your journey to a healthier lifestyle today.",
+    "signing_up": "Signing up...",
+    "sign_up_button": "Sign Up",
+    "have_account": "Already have an account?",
+    "log_in_link": "Log in",
+    "toast": {
+      "success_title": "Signup Successful",
+      "success_description": "Your account has been created.",
+      "error_title": "Signup Failed",
+      "error_description": "An unexpected error occurred."
+    }
+  },
+  "form": {
+    "email": "Email",
+    "password": "Password",
+    "full_name": "Full Name",
+    "confirm_password": "Confirm Password"
+  },
+  "dashboard": {
+    "title": "Health Dashboard",
+    "welcome": "Welcome back,",
+    "user": "user",
+    "summary": "Here's your health summary for today.",
+    "metrics": {
+      "steps": "Steps",
+      "water": "Water Intake",
+      "sleep": "Sleep",
+      "weight": "Weight"
+    }
+  },
+  "units": {
+    "steps": "steps",
+    "liters": "liters",
+    "hours": "hours",
+    "kg": "kg",
+    "km": "km",
+    "days_week": "days/week"
+  },
+  "days": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "log_data": {
+    "button": "Log Data",
+    "title": "Log Your Daily Health Data",
+    "description": "Enter your values for today. Any left blank won't be saved.",
+    "water_label": "Water (L)",
+    "sleep_label": "Sleep (h)",
+    "weight_label": "Weight (kg)",
+    "save_button": "Save Log",
+    "placeholder": {
+      "steps": "e.g. 10000",
+      "water": "e.g. 2.5",
+      "sleep": "e.g. 8",
+      "weight": "e.g. 68.5"
+    },
+    "toast": {
+      "title": "Data Logged",
+      "description": "Your health metrics have been updated."
+    }
+  },
+  "metric_chart": {
+    "title": "Weekly Activity",
+    "description": "Your steps and water intake over the last 7 days.",
+    "water_label": "Water (L)"
+  },
+  "goal_tracker": {
+    "title": "Goal Progress",
+    "goals": {
+      "walk": "Walk 100km this month",
+      "weight": "Maintain weight under 68kg",
+      "sleep": "Consistent 8 hours sleep"
+    }
+  },
+  "motivation": {
+    "title": "Personalized Prompt",
+    "prompt": "You're doing great with your steps this week! Just a little more to hit your water goal for today. Keep it up!",
+    "button": "Generate New Prompt"
+  }
+}
