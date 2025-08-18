@@ -67,13 +67,13 @@ export default function SignupForm() {
 
       const user = userCredential.user;
 
-      // Update profile display name
       await updateProfile(user, {
         displayName: values.name,
       });
 
-      // Store user info in Firestore
+      // Store additional user info in Firestore
       await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
         name: values.name,
         email: values.email,
         gender: values.gender,
