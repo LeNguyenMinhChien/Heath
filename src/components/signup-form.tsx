@@ -35,9 +35,7 @@ const formSchema = z
       message: "Password must be at least 8 characters.",
     }),
     confirmPassword: z.string(),
-    gender: z.enum(["male", "female"], {
-      required_error: "You need to select a gender.",
-    }),
+    gender: z.string().min(1, { message: "You need to select a gender."}),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
