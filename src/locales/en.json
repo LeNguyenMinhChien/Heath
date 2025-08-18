@@ -22,7 +22,8 @@
       "success_title": "Login Successful",
       "success_description": "Welcome back!",
       "error_title": "Login Failed",
-      "error_description": "An unexpected error occurred."
+      "error_description": "An unexpected error occurred.",
+      "invalid_credential": "The email or password you entered is incorrect. Please try again."
     }
   },
   "signup": {
