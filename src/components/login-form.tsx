@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { auth } from "@/lib/firebase";
-import { signInWithEmailAndPassword, FirebaseError } from "firebase/auth";
+import { signInWithEmailAndPassword } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
 
@@ -51,10 +51,10 @@ export default function LoginForm() {
         description: t('login.toast.success_description'),
       });
       router.push("/");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Login error:", error);
       let errorMessage = t('login.toast.error_description');
-      if (error instanceof FirebaseError && error.code === 'auth/invalid-credential') {
+      if (error?.code === 'auth/invalid-credential') {
         errorMessage = t('login.toast.invalid_credential');
       } else if (error instanceof Error) {
         errorMessage = error.message;
