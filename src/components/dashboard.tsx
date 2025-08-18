@@ -5,6 +5,7 @@ import MetricChart from "./metric-chart";
 import GoalTracker from "./goal-tracker";
 import MotivationalPrompt from "./motivational-prompt";
 import { LogDataDialog } from "./log-data-dialog";
+import { useAuth } from "@/contexts/auth-context";
 
 const metrics: HealthMetric[] = [
   { id: 'steps', name: "Steps", value: 6543, unit: "steps", goal: 10000, Icon: Footprints },
@@ -24,6 +25,8 @@ const chartData = [
 ];
 
 export default function Dashboard() {
+  const { user } = useAuth();
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -32,7 +35,7 @@ export default function Dashboard() {
             Health Dashboard
           </h1>
           <p className="text-muted-foreground">
-            Welcome back, Jane! Here&apos;s your health summary for today.
+            Welcome back, {user?.displayName ?? 'user'}! Here&apos;s your health summary for today.
           </p>
         </div>
         <LogDataDialog />
