@@ -127,7 +127,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={field.value ?? ""}
+                      value={isNaN(field.value ?? NaN) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
@@ -150,7 +150,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={field.value ?? ""}
+                      value={isNaN(field.value ?? NaN) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
@@ -173,7 +173,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={field.value ?? ""}
+                      value={isNaN(field.value ?? NaN) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
@@ -196,7 +196,7 @@ export function LogDataDialog() {
                       onChange={(event) =>
                         field.onChange(event.target.valueAsNumber)
                       }
-                      value={field.value ?? ""}
+                      value={isNaN(field.value ?? NaN) ? "" : field.value}
                     />
                   </FormControl>
                 </FormItem>
