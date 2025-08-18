@@ -41,7 +41,10 @@ export function LogDataDialog() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      heartRate: NaN,
       bloodPressure: "",
+      weight: NaN,
+      height: NaN,
     }
   });
 
