@@ -55,6 +55,8 @@ export default function SignupForm() {
       email: "",
       password: "",
       confirmPassword: "",
+      gender: "",
+      height: NaN,
     },
   });
 
@@ -138,6 +140,7 @@ export default function SignupForm() {
                   placeholder={t('form.height_placeholder')} 
                   {...field}
                   onChange={(e) => field.onChange(parseInt(e.target.value, 10) || 0)}
+                   value={Number.isNaN(field.value) ? "" : field.value}
                 />
               </FormControl>
               <FormMessage />
