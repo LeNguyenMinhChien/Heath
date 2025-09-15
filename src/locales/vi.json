@@ -60,6 +60,12 @@
       "height": "Chiều cao",
       "weight": "Cân nặng",
       "bmi": "BMI"
+    },
+    "accordion": {
+      "health_metrics": "Thống kê sức khỏe",
+      "weekly_chart": "Biểu đồ hàng tuần",
+      "goal_tracker": "Theo dõi mục tiêu",
+      "ai_suggestion": "Gợi ý thực đơn AI"
     }
   },
   "units": {

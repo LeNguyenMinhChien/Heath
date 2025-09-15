@@ -1,7 +1,7 @@
 
 "use client";
 
-import { HeartPulse, Scale, Activity, Calculator, User } from "lucide-react";
+import { HeartPulse, Scale, Activity, Calculator, User, BarChart, Trophy, Sparkles } from "lucide-react";
 import type { HealthMetric } from "@/lib/types";
 import HealthMetricCard from "./health-metric-card";
 import MetricChart from "./metric-chart";
@@ -13,6 +13,8 @@ import { useLanguage } from "@/contexts/language-context";
 import { useEffect, useState } from "react";
 import { db } from "@/lib/firebase";
 import { collection, query, where, orderBy, onSnapshot, Timestamp, doc } from "firebase/firestore";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Card, CardContent } from "./ui/card";
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -158,6 +160,12 @@ export default function Dashboard() {
     Icon: Calculator,
   };
 
+  const AccordionIcon = ({ icon: Icon }: { icon: React.ElementType }) => (
+    <div className="bg-primary/10 text-primary p-2 rounded-full">
+        <Icon className="h-5 w-5" />
+    </div>
+  )
+
 
   return (
     <div className="space-y-6">
@@ -173,31 +181,74 @@ export default function Dashboard() {
         <LogDataDialog />
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
-        {metrics.map((metric) => (
-          <HealthMetricCard key={metric.id} {...metric} />
-        ))}
-        <HealthMetricCard {...bmiMetric} description={bmiCategory}/>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-5">
-        <div className="lg:col-span-3">
-          <MetricChart data={chartData} />
-        </div>
-        <div className="space-y-6 lg:col-span-2">
-          <GoalTracker 
-            bmi={bmiValue} 
-            currentWeight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
-            height={userInfo.height}
-          />
-          <PersonalizedPrompt 
-            bmi={bmiValue}
-            gender={userInfo.gender}
-            weight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
-            height={userInfo.height}
-          />
-        </div>
-      </div>
+      <Accordion type="single" collapsible defaultValue="item-1" className="w-full space-y-4">
+        <AccordionItem value="item-1" className="border-none">
+           <Card className="bg-accent rounded-xl">
+             <AccordionTrigger className="p-6 text-lg font-semibold hover:no-underline">
+                <div className="flex items-center gap-4">
+                    <AccordionIcon icon={HeartPulse}/>
+                    {t('dashboard.accordion.health_metrics')}
+                </div>
+             </AccordionTrigger>
+             <AccordionContent className="p-6 pt-0">
+                <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-5">
+                    {metrics.map((metric) => (
+                    <HealthMetricCard key={metric.id} {...metric} />
+                    ))}
+                    <HealthMetricCard {...bmiMetric} description={bmiCategory}/>
+                </div>
+             </AccordionContent>
+           </Card>
+        </AccordionItem>
+        <AccordionItem value="item-2" className="border-none">
+            <Card className="bg-accent rounded-xl">
+                <AccordionTrigger className="p-6 text-lg font-semibold hover:no-underline">
+                    <div className="flex items-center gap-4">
+                        <AccordionIcon icon={BarChart}/>
+                        {t('dashboard.accordion.weekly_chart')}
+                    </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-6 pt-0">
+                    <MetricChart data={chartData} />
+                </AccordionContent>
+            </Card>
+        </AccordionItem>
+        <AccordionItem value="item-3" className="border-none">
+             <Card className="bg-accent rounded-xl">
+                <AccordionTrigger className="p-6 text-lg font-semibold hover:no-underline">
+                    <div className="flex items-center gap-4">
+                        <AccordionIcon icon={Trophy}/>
+                        {t('dashboard.accordion.goal_tracker')}
+                    </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-6 pt-0">
+                    <GoalTracker 
+                        bmi={bmiValue} 
+                        currentWeight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
+                        height={userInfo.height}
+                    />
+                </AccordionContent>
+            </Card>
+        </AccordionItem>
+         <AccordionItem value="item-4" className="border-none">
+             <Card className="bg-accent rounded-xl">
+                <AccordionTrigger className="p-6 text-lg font-semibold hover:no-underline">
+                    <div className="flex items-center gap-4">
+                        <AccordionIcon icon={Sparkles}/>
+                        {t('dashboard.accordion.ai_suggestion')}
+                    </div>
+                </AccordionTrigger>
+                <AccordionContent className="p-6 pt-0">
+                    <PersonalizedPrompt 
+                        bmi={bmiValue}
+                        gender={userInfo.gender}
+                        weight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
+                        height={userInfo.height}
+                    />
+                </AccordionContent>
+            </Card>
+        </AccordionItem>
+      </Accordion>
     </div>
   );
 }

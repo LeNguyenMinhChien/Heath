@@ -60,6 +60,12 @@
       "height": "Height",
       "weight": "Weight",
       "bmi": "BMI"
+    },
+    "accordion": {
+      "health_metrics": "Health Metrics",
+      "weekly_chart": "Weekly Chart",
+      "goal_tracker": "Goal Tracker",
+      "ai_suggestion": "AI Menu Suggestion"
     }
   },
   "units": {
