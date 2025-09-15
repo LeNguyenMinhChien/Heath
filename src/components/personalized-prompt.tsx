@@ -56,6 +56,8 @@ export default function PersonalizedPrompt({ bmi, gender, weight, height }: Pers
     }
   };
 
+  const isButtonDisabled = loading || !gender || !height;
+
   return (
     <Card className="bg-accent/20 border-accent">
       <CardHeader className="flex-row items-center gap-2 space-y-0">
@@ -76,7 +78,7 @@ export default function PersonalizedPrompt({ bmi, gender, weight, height }: Pers
         )}
       </CardContent>
       <CardFooter>
-        <Button variant="outline" size="sm" className="ml-auto bg-background/50" onClick={handleGeneratePrompt} disabled={loading}>
+        <Button variant="outline" size="sm" className="ml-auto bg-background/50" onClick={handleGeneratePrompt} disabled={isButtonDisabled}>
           {loading ? t('motivation.loading_button') : t('motivation.button')}
         </Button>
       </CardFooter>
