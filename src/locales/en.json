@@ -47,9 +47,7 @@
     "confirm_password": "Confirm Password",
     "gender": "Gender",
     "male": "Male",
-    "female": "Female",
-    "height": "Height (cm)",
-    "height_placeholder": "e.g. 175"
+    "female": "Female"
   },
   "dashboard": {
     "title": "Health Dashboard",

@@ -36,7 +36,6 @@ const formSchema = z
     }),
     confirmPassword: z.string(),
     gender: z.string().min(1, { message: "You need to select a gender."}),
-    height: z.number().min(1, { message: "Height is required."}),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords don't match",
@@ -56,7 +55,6 @@ export default function SignupForm() {
       password: "",
       confirmPassword: "",
       gender: "",
-      height: NaN,
     },
   });
 
@@ -80,7 +78,6 @@ export default function SignupForm() {
         name: values.name,
         email: values.email,
         gender: values.gender,
-        height: values.height,
       });
 
 
@@ -123,25 +120,6 @@ export default function SignupForm() {
               <FormLabel>{t('form.email')}</FormLabel>
               <FormControl>
                 <Input placeholder="name@example.com" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-         <FormField
-          control={form.control}
-          name="height"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('form.height')}</FormLabel>
-              <FormControl>
-                <Input 
-                  type="number" 
-                  placeholder={t('form.height_placeholder')} 
-                  {...field}
-                  onChange={(e) => field.onChange(parseInt(e.target.value, 10) || 0)}
-                   value={Number.isNaN(field.value) ? "" : field.value}
-                />
               </FormControl>
               <FormMessage />
             </FormItem>
