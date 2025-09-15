@@ -31,6 +31,63 @@ export default function Header() {
     router.push("/login");
   };
 
+  const VNCustomIcon = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 900 600"
+      width="20"
+      height="14"
+      className="rounded-sm"
+    >
+      <rect fill="#da251d" width="900" height="600" />
+      <polygon
+        fill="#ff0"
+        points="450,150 511,350 309,229 591,229 389,350"
+      />
+    </svg>
+  );
+  
+  const ENCustomIcon = () => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 60 30"
+      width="20"
+      height="14"
+      className="rounded-sm"
+    >
+      <clipPath id="s">
+        <path d="M0,0 v30 h60 v-30 z" />
+      </clipPath>
+      <clipPath id="t">
+        <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+      </clipPath>
+      <g clipPath="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#012169" />
+        <path
+          d="M0,0 L60,30 M60,0 L0,30"
+          stroke="#fff"
+          strokeWidth="6"
+        />
+        <path
+          d="M0,0 L60,30 M60,0 L0,30"
+          clipPath="url(#t)"
+          stroke="#C8102E"
+          strokeWidth="4"
+        />
+        <path
+          d="M30,0 v30 M0,15 h60"
+          stroke="#fff"
+          strokeWidth="10"
+        />
+        <path
+          d="M30,0 v30 M0,15 h60"
+          stroke="#C8102E"
+          strokeWidth="6"
+        />
+      </g>
+    </svg>
+  );
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -51,8 +108,12 @@ export default function Header() {
               <DropdownMenuLabel>{t('header.language')}</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as 'en' | 'vi')}>
-                <DropdownMenuRadioItem value="vi">Tiếng Việt</DropdownMenuRadioItem>
-                <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="vi" className="gap-2">
+                  <VNCustomIcon /> Tiếng Việt
+                </DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="en" className="gap-2">
+                  <ENCustomIcon /> English
+                </DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
