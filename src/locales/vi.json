@@ -122,9 +122,10 @@
     }
   },
   "motivation": {
-    "title": "Gợi ý cá nhân",
-    "prompt": "Bạn đang làm rất tốt với số bước chân trong tuần này! Cố gắng thêm một chút nữa để đạt được mục tiêu uống nước cho hôm nay. Tiếp tục phát huy nhé!",
-    "button": "Tạo gợi ý mới"
+    "title": "Gợi ý thực đơn AI",
+    "prompt": "Nhấp vào nút bên dưới để tạo thực đơn hàng ngày được cá nhân hóa dựa trên dữ liệu sức khỏe của bạn.",
+    "button": "Tạo thực đơn",
+    "loading_button": "Đang tạo..."
   },
   "bmi": {
     "underweight": "Thiếu cân",

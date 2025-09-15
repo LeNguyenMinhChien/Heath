@@ -122,9 +122,10 @@
     }
   },
   "motivation": {
-    "title": "Personalized Prompt",
-    "prompt": "You're doing great with your steps this week! Just a little more to hit your water goal for today. Keep it up!",
-    "button": "Generate New Prompt"
+    "title": "AI Menu Suggestion",
+    "prompt": "Click the button below to generate a personalized daily menu based on your health data.",
+    "button": "Generate Menu",
+    "loading_button": "Generating..."
   },
   "bmi": {
     "underweight": "Underweight",

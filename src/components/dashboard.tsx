@@ -6,7 +6,7 @@ import type { HealthMetric } from "@/lib/types";
 import HealthMetricCard from "./health-metric-card";
 import MetricChart from "./metric-chart";
 import GoalTracker from "./goal-tracker";
-import MotivationalPrompt from "./motivational-prompt";
+import PersonalizedPrompt from "./personalized-prompt";
 import { LogDataDialog } from "./log-data-dialog";
 import { useAuth } from "@/contexts/auth-context";
 import { useLanguage } from "@/contexts/language-context";
@@ -19,7 +19,7 @@ export default function Dashboard() {
   const { t } = useLanguage();
   const [metricsData, setMetricsData] = useState<Partial<Record<HealthMetric['id'], number | string>>>({});
   const [chartData, setChartData] = useState<any[]>([]);
-  const [userHeight, setUserHeight] = useState<number | null>(null);
+  const [userInfo, setUserInfo] = useState<{height: number | null, gender: string | null}>({ height: null, gender: null });
 
   useEffect(() => {
     if (!user) return;
@@ -27,7 +27,8 @@ export default function Dashboard() {
     const userDocRef = doc(db, "users", user.uid);
     const unsubUser = onSnapshot(userDocRef, (doc) => {
       if (doc.exists()) {
-        setUserHeight(doc.data().height);
+        const data = doc.data();
+        setUserInfo({ height: data.height, gender: data.gender });
       }
     });
 
@@ -35,7 +36,7 @@ export default function Dashboard() {
   }, [user]);
 
   useEffect(() => {
-    if (!user || !userHeight) {
+    if (!user || userInfo.height === null) {
       setChartData([
         { date: t('days.mon'), heartRate: 0, bloodPressure: 0 },
         { date: t('days.tue'), heartRate: 0, bloodPressure: 0 },
@@ -74,8 +75,8 @@ export default function Dashboard() {
             weight: latestData.weight,
         };
         
-        if (userHeight && latestData.weight) {
-            const heightInMeters = userHeight / 100;
+        if (userInfo.height && latestData.weight) {
+            const heightInMeters = userInfo.height / 100;
             const bmi = latestData.weight / (heightInMeters * heightInMeters);
             latestMetrics.bmi = bmi.toFixed(1);
         } else {
@@ -118,7 +119,7 @@ export default function Dashboard() {
     });
 
     return () => unsubscribe();
-  }, [user, userHeight, t]);
+  }, [user, userInfo.height, t]);
   
   let bmiCategory = "";
   let bmiValue = 0;
@@ -145,7 +146,7 @@ export default function Dashboard() {
     { id: 'heartRate', name: t('dashboard.metrics.heartRate'), value: metricsData.heartRate ?? 0, unit: t('units.bpm'), goal: 75, Icon: HeartPulse },
     { id: 'bloodPressure', name: t('dashboard.metrics.bloodPressure'), value: metricsData.bloodPressure ?? '0/0', unit: t('units.mmHg'), goal: '120/80', Icon: Activity },
     { id: 'weight', name: t('dashboard.metrics.weight'), value: metricsData.weight ?? 0, unit: t('units.kg'), goal: 65, Icon: Scale },
-    { id: 'height', name: t('dashboard.metrics.height'), value: userHeight ?? 0, unit: t('units.cm'), goal: 175, Icon: User },
+    { id: 'height', name: t('dashboard.metrics.height'), value: userInfo.height ?? 0, unit: t('units.cm'), goal: 175, Icon: User },
   ];
 
   const bmiMetric: HealthMetric = {
@@ -187,9 +188,14 @@ export default function Dashboard() {
           <GoalTracker 
             bmi={bmiValue} 
             currentWeight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
-            height={userHeight}
+            height={userInfo.height}
           />
-          <MotivationalPrompt />
+          <PersonalizedPrompt 
+            bmi={bmiValue}
+            gender={userInfo.gender}
+            weight={typeof metricsData.weight === 'number' ? metricsData.weight : 0}
+            height={userInfo.height}
+          />
         </div>
       </div>
     </div>
