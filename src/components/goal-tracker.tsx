@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Target } from "lucide-react";
@@ -26,25 +25,35 @@ export default function GoalTracker({ bmi, currentWeight, height }: GoalTrackerP
 
     let name = t('goal_tracker.goals.weight_maintain');
     let target = idealWeightUpper;
-    let reverse = true; // Default to 'less than' goal
+    let reverse = true;
 
-    if (bmi < 18.5) {
+    if (bmi > 0 && bmi < 18.5) {
       name = t('goal_tracker.goals.weight_gain');
       target = idealWeightLower;
-      reverse = false; // Goal is to reach a higher number
+      reverse = false;
     } else if (bmi >= 25) {
       name = t('goal_tracker.goals.weight_loss');
       target = idealWeightUpper;
-      reverse = true; // Goal is to reach a lower number
+      reverse = true;
     }
 
     return { name, current: currentWeight, target: parseFloat(target.toFixed(1)), unit: t('units.kg'), reverse };
   };
-  
+
+  const getStepsGoal = () => {
+    let target = 10000;
+    if (bmi > 0 && bmi >= 25) {
+      target = 12000; // More steps for overweight
+    } else if (bmi > 0 && bmi < 18.5) {
+      target = 8000; // Less intense for underweight
+    }
+    return { name: t('goal_tracker.goals.steps', {count: target}), current: 7500, target, unit: t('units.steps') };
+  };
+
   const goals = [
-    { name: t('goal_tracker.goals.steps'), current: 7500, target: 10000, unit: t('units.steps') },
+    getStepsGoal(),
     getWeightGoal(),
-    { name: t('goal_tracker.goals.sleep'), current: 6, target: 8, unit: t('units.hours') },
+    { name: t('goal_tracker.goals.sleep', {count: 8}), current: 6, target: 8, unit: t('units.hours') },
   ];
 
   return (
@@ -60,13 +69,8 @@ export default function GoalTracker({ bmi, currentWeight, height }: GoalTrackerP
           let progress = 0;
           if (goal.target > 0) {
              if (goal.reverse) {
-                // For weight loss: progress is how close current is to target from a higher value
-                // We assume starting point is further away than current, so we can't calculate a simple percentage from 0.
-                // Instead, let's define progress as being 100% if current <= target. Otherwise, it's 0.
-                // A better approach would be to track starting weight. For now, this is a simple visual.
                 progress = goal.current <= goal.target ? 100 : Math.min(((goal.target / goal.current) * 100), 100) ;
              } else {
-                // For weight gain or other goals
                 progress = Math.min((goal.current / goal.target) * 100, 100);
              }
           }

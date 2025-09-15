@@ -119,12 +119,12 @@
   "goal_tracker": {
     "title": "Tiến độ mục tiêu",
     "goals": {
-      "steps": "Đạt 10.000 bước hôm nay",
+      "steps": "Đạt {{count}} bước hôm nay",
       "weight_loss": "Giảm cân về mức lý tưởng",
       "weight_gain": "Tăng cân về mức lý tưởng",
       "weight_maintain": "Duy trì cân nặng lý tưởng",
       "weight_loading": "Đang tính mục tiêu cân nặng...",
-      "sleep": "Ngủ đủ 8 tiếng"
+      "sleep": "Ngủ đủ {{count}} giờ"
     }
   },
   "motivation": {
