@@ -69,7 +69,9 @@
     "kg": "kg",
     "km": "km",
     "days_week": "ngày/tuần",
-    "bmiUnit": "kg/m²"
+    "bmiUnit": "kg/m²",
+    "steps": "bước",
+    "hours": "giờ"
   },
   "days": {
     "mon": "T2",
@@ -111,12 +113,12 @@
   "goal_tracker": {
     "title": "Tiến độ mục tiêu",
     "goals": {
-      "walk": "Đi bộ 100km trong tháng này",
+      "steps": "Đạt 10.000 bước hôm nay",
       "weight_loss": "Giảm cân về mức lý tưởng",
       "weight_gain": "Tăng cân về mức lý tưởng",
       "weight_maintain": "Duy trì cân nặng lý tưởng",
       "weight_loading": "Đang tính mục tiêu cân nặng...",
-      "sleep": "Ngủ đủ 8 giờ đều đặn"
+      "sleep": "Ngủ đủ 8 tiếng"
     }
   },
   "motivation": {

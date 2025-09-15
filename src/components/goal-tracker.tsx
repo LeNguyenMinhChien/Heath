@@ -42,9 +42,9 @@ export default function GoalTracker({ bmi, currentWeight, height }: GoalTrackerP
   };
   
   const goals = [
-    { name: t('goal_tracker.goals.walk'), current: 45, target: 100, unit: t('units.km') },
+    { name: t('goal_tracker.goals.steps'), current: 7500, target: 10000, unit: t('units.steps') },
     getWeightGoal(),
-    { name: t('goal_tracker.goals.sleep'), current: 5, target: 7, unit: t('units.days_week') },
+    { name: t('goal_tracker.goals.sleep'), current: 6, target: 8, unit: t('units.hours') },
   ];
 
   return (
@@ -75,7 +75,7 @@ export default function GoalTracker({ bmi, currentWeight, height }: GoalTrackerP
             <div key={index}>
               <div className="flex justify-between items-baseline mb-1">
                 <p className="text-sm font-medium">{goal.name}</p>
-                <p className="text-xs text-muted-foreground">{`${goal.current}/${goal.target} ${goal.unit}`}</p>
+                <p className="text-xs text-muted-foreground">{`${goal.current.toLocaleString()}/${goal.target.toLocaleString()} ${goal.unit}`}</p>
               </div>
               <Progress value={progress} aria-label={`${goal.name} progress`} />
             </div>
