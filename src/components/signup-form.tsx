@@ -85,7 +85,7 @@ export default function SignupForm() {
         title: t('signup.toast.success_title'),
         description: t('signup.toast.success_description'),
       });
-      router.push("/");
+      router.push("/login");
     } catch (error: any) {
       console.error("Signup error:", error);
       toast({

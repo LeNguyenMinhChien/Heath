@@ -35,7 +35,7 @@
     "log_in_link": "Đăng nhập",
     "toast": {
       "success_title": "Đăng ký thành công",
-      "success_description": "Tài khoản của bạn đã được tạo.",
+      "success_description": "Tài khoản của bạn đã được tạo. Vui lòng đăng nhập.",
       "error_title": "Đăng ký thất bại",
       "error_description": "Đã xảy ra lỗi không mong muốn."
     }
