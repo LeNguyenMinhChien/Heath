@@ -37,7 +37,8 @@
       "success_title": "Signup Successful",
       "success_description": "Your account has been created. Please log in.",
       "error_title": "Signup Failed",
-      "error_description": "An unexpected error occurred."
+      "error_description": "An unexpected error occurred.",
+      "email_in_use": "This email address is already in use by another account."
     }
   },
   "form": {

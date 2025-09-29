@@ -88,10 +88,15 @@ export default function SignupForm() {
       router.push("/login");
     } catch (error: any) {
       console.error("Signup error:", error);
+      let errorMessage = t('signup.toast.error_description');
+      if (error?.code === 'auth/email-already-in-use') {
+        errorMessage = t('signup.toast.email_in_use');
+      }
+
       toast({
         variant: "destructive",
         title: t('signup.toast.error_title'),
-        description: error.message || t('signup.toast.error_description'),
+        description: errorMessage,
       });
     }
   }

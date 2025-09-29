@@ -37,7 +37,8 @@
       "success_title": "Đăng ký thành công",
       "success_description": "Tài khoản của bạn đã được tạo. Vui lòng đăng nhập.",
       "error_title": "Đăng ký thất bại",
-      "error_description": "Đã xảy ra lỗi không mong muốn."
+      "error_description": "Đã xảy ra lỗi không mong muốn.",
+      "email_in_use": "Địa chỉ email này đã được sử dụng cho một tài khoản khác."
     }
   },
   "form": {
