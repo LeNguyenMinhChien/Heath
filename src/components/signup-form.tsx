@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { auth, db } from "@/lib/firebase";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, updateProfile, signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/contexts/language-context";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -80,6 +80,8 @@ export default function SignupForm() {
         gender: values.gender,
       });
 
+      // Sign out the user immediately after registration
+      await signOut(auth);
 
       toast({
         title: t('signup.toast.success_title'),
