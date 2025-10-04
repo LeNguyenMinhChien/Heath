@@ -155,6 +155,37 @@
   "settings": {
     "title": "Settings",
     "description": "Manage your application settings.",
-    "content": "Settings page is under construction."
+    "content": "Settings page is under construction.",
+    "appearance": {
+      "title": "Appearance",
+      "theme": {
+        "title": "Theme",
+        "description": "Switch between light and dark mode."
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "reminders": {
+        "title": "Goal Reminders",
+        "description": "Receive reminders to log your data."
+      },
+      "summary": {
+        "title": "Weekly Summary",
+        "description": "Get a weekly summary of your progress."
+      }
+    },
+    "account": {
+      "title": "Account",
+      "password": {
+        "title": "Password",
+        "description": "Change your account password.",
+        "button": "Change"
+      },
+      "delete": {
+        "title": "Delete Account",
+        "description": "Permanently delete your account and all associated data.",
+        "button": "Delete"
+      }
+    }
   }
 }

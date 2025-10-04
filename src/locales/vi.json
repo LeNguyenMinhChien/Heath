@@ -155,6 +155,37 @@
   "settings": {
     "title": "Cài đặt",
     "description": "Quản lý các cài đặt ứng dụng của bạn.",
-    "content": "Trang cài đặt đang được xây dựng."
+    "content": "Trang cài đặt đang được xây dựng.",
+    "appearance": {
+      "title": "Giao diện",
+      "theme": {
+        "title": "Chủ đề",
+        "description": "Chuyển đổi giữa chế độ sáng và tối."
+      }
+    },
+    "notifications": {
+      "title": "Thông báo",
+      "reminders": {
+        "title": "Nhắc nhở mục tiêu",
+        "description": "Nhận lời nhắc để ghi lại dữ liệu của bạn."
+      },
+      "summary": {
+        "title": "Tóm tắt hàng tuần",
+        "description": "Nhận bản tóm tắt tiến trình hàng tuần của bạn."
+      }
+    },
+    "account": {
+      "title": "Tài khoản",
+      "password": {
+        "title": "Mật khẩu",
+        "description": "Thay đổi mật khẩu tài khoản của bạn.",
+        "button": "Thay đổi"
+      },
+      "delete": {
+        "title": "Xóa tài khoản",
+        "description": "Xóa vĩnh viễn tài khoản và tất cả dữ liệu liên quan.",
+        "button": "Xóa"
+      }
+    }
   }
 }
