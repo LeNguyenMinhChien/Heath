@@ -56,8 +56,6 @@ export default function LoginForm() {
       let errorMessage = t('login.toast.error_description');
       if (error?.code === 'auth/invalid-credential') {
         errorMessage = t('login.toast.invalid_credential');
-      } else if (error instanceof Error) {
-        errorMessage = error.message;
       }
       
       toast({

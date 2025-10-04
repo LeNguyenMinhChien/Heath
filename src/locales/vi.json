@@ -22,7 +22,7 @@
       "success_title": "Đăng nhập thành công",
       "success_description": "Chào mừng quay trở lại!",
       "error_title": "Đăng nhập thất bại",
-      "error_description": "Đã xảy ra lỗi không mong muốn.",
+      "error_description": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
       "invalid_credential": "Email hoặc mật khẩu bạn đã nhập không chính xác. Vui lòng thử lại."
     }
   },
