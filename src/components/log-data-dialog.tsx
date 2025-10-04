@@ -35,12 +35,21 @@ export function LogDataDialog() {
 
   const formSchema = z.object({
     heartRate: z.union([
-      z.number().min(30, { message: t('validation.heartRate_min') }).max(220, { message: t('validation.heartRate_max') }),
+      z.number().min(40, { message: t('validation.heartRate_min') }).max(180, { message: t('validation.heartRate_max') }),
       z.nan()
     ]).optional(),
-    bloodPressure: z.string().refine((val) => val === '' || bloodPressureRegex.test(val), {
-      message: t('validation.bloodPressure_format'),
-    }).optional(),
+    bloodPressure: z.string()
+      .optional()
+      .refine((val) => val === '' || val === undefined || bloodPressureRegex.test(val), {
+        message: t('validation.bloodPressure_format'),
+      })
+      .refine((val) => {
+        if (!val) return true;
+        const [systolic, diastolic] = val.split('/').map(Number);
+        return systolic >= 70 && systolic <= 190 && diastolic >= 40 && diastolic <= 100;
+      }, {
+        message: t('validation.bloodPressure_range'),
+      }),
     weight: z.union([
       z.number().min(20, { message: t('validation.weight_min') }).max(300, { message: t('validation.weight_max') }),
       z.nan()
@@ -65,8 +74,8 @@ export function LogDataDialog() {
     if (!user) {
         toast({
             variant: "destructive",
-            title: "Lỗi",
-            description: "Bạn phải đăng nhập để ghi dữ liệu.",
+            title: t('log_data.toast.error_title'),
+            description: t('log_data.toast.auth_error'),
         });
         return;
     }
@@ -78,11 +87,11 @@ export function LogDataDialog() {
         const userDocRef = doc(db, "users", user.uid);
         await setDoc(userDocRef, { height }, { merge: true });
       } catch (error) {
-        console.error("Lỗi khi cập nhật chiều cao:", error);
+        console.error(t('log_data.toast.height_update_error'), error);
         toast({
             variant: "destructive",
-            title: "Lỗi",
-            description: "Không thể cập nhật chiều cao của bạn. Vui lòng thử lại.",
+            title: t('log_data.toast.error_title'),
+            description: t('log_data.toast.height_update_fail'),
         });
         return;
       }
@@ -131,11 +140,11 @@ export function LogDataDialog() {
         setOpen(false);
         form.reset();
     } catch (error) {
-        console.error("Lỗi khi ghi dữ liệu:", error);
+        console.error(t('log_data.toast.log_error'), error);
         toast({
             variant: "destructive",
-            title: "Lỗi",
-            description: "Không thể lưu dữ liệu của bạn. Vui lòng thử lại.",
+            title: t('log_data.toast.error_title'),
+            description: t('log_data.toast.log_fail'),
         });
     }
   }
@@ -263,5 +272,3 @@ export function LogDataDialog() {
     </Dialog>
   );
 }
-
-    

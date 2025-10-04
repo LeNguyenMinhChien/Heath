@@ -110,7 +110,13 @@
       "height_updated_title": "Đã cập nhật chiều cao",
       "height_updated_description": "Chiều cao của bạn đã được cập nhật thành công.",
       "no_data_title": "Không có dữ liệu",
-      "no_data_description": "Vui lòng nhập ít nhất một giá trị để lưu."
+      "no_data_description": "Vui lòng nhập ít nhất một giá trị để lưu.",
+      "error_title": "Lỗi",
+      "auth_error": "Bạn phải đăng nhập để ghi dữ liệu.",
+      "height_update_error": "Lỗi khi cập nhật chiều cao:",
+      "height_update_fail": "Không thể cập nhật chiều cao của bạn. Vui lòng thử lại.",
+      "log_error": "Lỗi khi ghi dữ liệu:",
+      "log_fail": "Không thể lưu dữ liệu của bạn. Vui lòng thử lại."
     }
   },
   "metric_chart": {
@@ -191,14 +197,13 @@
     }
   },
   "validation": {
-    "heartRate_min": "Nhịp tim phải lớn hơn 30.",
-    "heartRate_max": "Nhịp tim phải nhỏ hơn 220.",
+    "heartRate_min": "Nhịp tim phải trong khoảng 40 - 180.",
+    "heartRate_max": "Nhịp tim phải trong khoảng 40 - 180.",
     "bloodPressure_format": "Định dạng phải là Tâm thu/Tâm trương (ví dụ: 120/80).",
+    "bloodPressure_range": "Tâm thu phải từ 70-190, Tâm trương phải từ 40-100.",
     "weight_min": "Cân nặng phải lớn hơn 20kg.",
     "weight_max": "Cân nặng phải nhỏ hơn 300kg.",
     "height_min": "Chiều cao phải lớn hơn 50cm.",
     "height_max": "Chiều cao phải nhỏ hơn 250cm."
   }
 }
-
-    

@@ -110,7 +110,13 @@
       "height_updated_title": "Height Updated",
       "height_updated_description": "Your height has been successfully updated.",
       "no_data_title": "No Data Entered",
-      "no_data_description": "Please enter at least one metric to save."
+      "no_data_description": "Please enter at least one metric to save.",
+      "error_title": "Error",
+      "auth_error": "You must be logged in to log data.",
+      "height_update_error": "Error updating height:",
+      "height_update_fail": "Could not update your height. Please try again.",
+      "log_error": "Error logging data:",
+      "log_fail": "Could not save your data. Please try again."
     }
   },
   "metric_chart": {
@@ -191,14 +197,13 @@
     }
   },
   "validation": {
-    "heartRate_min": "Heart rate must be greater than 30.",
-    "heartRate_max": "Heart rate must be less than 220.",
+    "heartRate_min": "Heart rate must be between 40 and 180.",
+    "heartRate_max": "Heart rate must be between 40 and 180.",
     "bloodPressure_format": "Format must be Systolic/Diastolic (e.g. 120/80).",
+    "bloodPressure_range": "Systolic must be 70-190, Diastolic must be 40-100.",
     "weight_min": "Weight must be greater than 20kg.",
     "weight_max": "Weight must be less than 300kg.",
     "height_min": "Height must be greater than 50cm.",
     "height_max": "Height must be less than 250cm."
   }
 }
-
-    
