@@ -16,7 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import React, { useState } from "react";
-import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -25,18 +25,31 @@ import { useAuth } from "@/contexts/auth-context";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp, doc, setDoc } from "firebase/firestore";
 
-const formSchema = z.object({
-  heartRate: z.union([z.number().min(0), z.nan()]).optional(),
-  bloodPressure: z.string().optional(),
-  weight: z.union([z.number().min(0), z.nan()]).optional(),
-  height: z.union([z.number().min(1), z.nan()]).optional(),
-});
+const bloodPressureRegex = /^\d{2,3}\/\d{2,3}$/;
 
 export function LogDataDialog() {
   const { toast } = useToast();
   const [open, setOpen] = useState(false);
   const { t } = useLanguage();
   const { user } = useAuth();
+
+  const formSchema = z.object({
+    heartRate: z.union([
+      z.number().min(30, { message: t('validation.heartRate_min') }).max(220, { message: t('validation.heartRate_max') }),
+      z.nan()
+    ]).optional(),
+    bloodPressure: z.string().refine((val) => val === '' || bloodPressureRegex.test(val), {
+      message: t('validation.bloodPressure_format'),
+    }).optional(),
+    weight: z.union([
+      z.number().min(20, { message: t('validation.weight_min') }).max(300, { message: t('validation.weight_max') }),
+      z.nan()
+    ]).optional(),
+    height: z.union([
+      z.number().min(50, { message: t('validation.height_min') }).max(250, { message: t('validation.height_max') }),
+      z.nan()
+    ]).optional(),
+  });
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -102,8 +115,8 @@ export function LogDataDialog() {
         } else {
             toast({
                 variant: "destructive",
-                title: "Không có dữ liệu",
-                description: "Vui lòng nhập ít nhất một giá trị để lưu.",
+                title: t('log_data.toast.no_data_title'),
+                description: t('log_data.toast.no_data_description'),
             });
         }
         return;
@@ -151,17 +164,20 @@ export function LogDataDialog() {
                   <Label className="text-right flex items-center gap-2 justify-end">
                     <HeartPulse className="h-4 w-4" /> {t('log_data.heartRate_label')}
                   </Label>
-                  <FormControl className="col-span-3">
-                    <Input
-                      type="number"
-                      placeholder={t('log_data.placeholder.heartRate')}
-                      {...field}
-                      onChange={(event) =>
-                        field.onChange(event.target.valueAsNumber)
-                      }
-                      value={Number.isNaN(field.value) ? "" : field.value}
-                    />
-                  </FormControl>
+                  <div className="col-span-3">
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder={t('log_data.placeholder.heartRate')}
+                        {...field}
+                        onChange={(event) =>
+                          field.onChange(event.target.valueAsNumber)
+                        }
+                        value={Number.isNaN(field.value) ? "" : field.value}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </div>
                 </FormItem>
               )}
             />
@@ -173,13 +189,16 @@ export function LogDataDialog() {
                   <Label className="text-right flex items-center gap-2 justify-end">
                     <Activity className="h-4 w-4" /> {t('log_data.bloodPressure_label')}
                   </Label>
-                  <FormControl className="col-span-3">
-                    <Input
-                      type="text"
-                      placeholder={t('log_data.placeholder.bloodPressure')}
-                      {...field}
-                    />
-                  </FormControl>
+                   <div className="col-span-3">
+                    <FormControl>
+                      <Input
+                        type="text"
+                        placeholder={t('log_data.placeholder.bloodPressure')}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </div>
                 </FormItem>
               )}
             />
@@ -191,18 +210,21 @@ export function LogDataDialog() {
                   <Label className="text-right flex items-center gap-2 justify-end">
                     <Scale className="h-4 w-4" /> {t('log_data.weight_label')}
                   </Label>
-                  <FormControl className="col-span-3">
-                    <Input
-                      type="number"
-                      step="0.1"
-                      placeholder={t('log_data.placeholder.weight')}
-                      {...field}
-                      onChange={(event) =>
-                        field.onChange(event.target.valueAsNumber)
-                      }
-                      value={Number.isNaN(field.value) ? "" : field.value}
-                    />
-                  </FormControl>
+                  <div className="col-span-3">
+                    <FormControl>
+                      <Input
+                        type="number"
+                        step="0.1"
+                        placeholder={t('log_data.placeholder.weight')}
+                        {...field}
+                        onChange={(event) =>
+                          field.onChange(event.target.valueAsNumber)
+                        }
+                        value={Number.isNaN(field.value) ? "" : field.value}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </div>
                 </FormItem>
               )}
             />
@@ -214,23 +236,26 @@ export function LogDataDialog() {
                   <Label className="text-right flex items-center gap-2 justify-end">
                     <User className="h-4 w-4" /> {t('log_data.height_label')}
                   </Label>
-                  <FormControl className="col-span-3">
-                    <Input
-                      type="number"
-                      step="0.1"
-                      placeholder={t('log_data.placeholder.height')}
-                      {...field}
-                      onChange={(event) =>
-                        field.onChange(event.target.valueAsNumber)
-                      }
-                      value={Number.isNaN(field.value) ? "" : field.value}
-                    />
-                  </FormControl>
+                  <div className="col-span-3">
+                    <FormControl>
+                      <Input
+                        type="number"
+                        step="0.1"
+                        placeholder={t('log_data.placeholder.height')}
+                        {...field}
+                        onChange={(event) =>
+                          field.onChange(event.target.valueAsNumber)
+                        }
+                        value={Number.isNaN(field.value) ? "" : field.value}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </div>
                 </FormItem>
               )}
             />
             <DialogFooter>
-              <Button type="submit">{t('log_data.save_button')}</Button>
+              <Button type="submit" disabled={form.formState.isSubmitting}>{t('log_data.save_button')}</Button>
             </DialogFooter>
           </form>
         </Form>
@@ -238,3 +263,5 @@ export function LogDataDialog() {
     </Dialog>
   );
 }
+
+    

@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -157,7 +158,7 @@ const FormMessage = React.forwardRef<
     <p
       ref={ref}
       id={formMessageId}
-      className={cn("text-sm font-medium text-destructive", className)}
+      className={cn("text-sm font-medium text-destructive pt-1", className)}
       {...props}
     >
       {body}
@@ -176,3 +177,5 @@ export {
   FormMessage,
   FormField,
 }
+
+    

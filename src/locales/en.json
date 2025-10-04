@@ -108,7 +108,9 @@
       "title": "Data Logged",
       "description": "Your health metrics have been updated.",
       "height_updated_title": "Height Updated",
-      "height_updated_description": "Your height has been successfully updated."
+      "height_updated_description": "Your height has been successfully updated.",
+      "no_data_title": "No Data Entered",
+      "no_data_description": "Please enter at least one metric to save."
     }
   },
   "metric_chart": {
@@ -187,5 +189,16 @@
         "button": "Delete"
       }
     }
+  },
+  "validation": {
+    "heartRate_min": "Heart rate must be greater than 30.",
+    "heartRate_max": "Heart rate must be less than 220.",
+    "bloodPressure_format": "Format must be Systolic/Diastolic (e.g. 120/80).",
+    "weight_min": "Weight must be greater than 20kg.",
+    "weight_max": "Weight must be less than 300kg.",
+    "height_min": "Height must be greater than 50cm.",
+    "height_max": "Height must be less than 250cm."
   }
 }
+
+    

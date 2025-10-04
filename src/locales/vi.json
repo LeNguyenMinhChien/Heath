@@ -108,7 +108,9 @@
       "title": "Dữ liệu đã được ghi",
       "description": "Các chỉ số sức khỏe của bạn đã được cập nhật.",
       "height_updated_title": "Đã cập nhật chiều cao",
-      "height_updated_description": "Chiều cao của bạn đã được cập nhật thành công."
+      "height_updated_description": "Chiều cao của bạn đã được cập nhật thành công.",
+      "no_data_title": "Không có dữ liệu",
+      "no_data_description": "Vui lòng nhập ít nhất một giá trị để lưu."
     }
   },
   "metric_chart": {
@@ -187,5 +189,16 @@
         "button": "Xóa"
       }
     }
+  },
+  "validation": {
+    "heartRate_min": "Nhịp tim phải lớn hơn 30.",
+    "heartRate_max": "Nhịp tim phải nhỏ hơn 220.",
+    "bloodPressure_format": "Định dạng phải là Tâm thu/Tâm trương (ví dụ: 120/80).",
+    "weight_min": "Cân nặng phải lớn hơn 20kg.",
+    "weight_max": "Cân nặng phải nhỏ hơn 300kg.",
+    "height_min": "Chiều cao phải lớn hơn 50cm.",
+    "height_max": "Chiều cao phải nhỏ hơn 250cm."
   }
 }
+
+    
