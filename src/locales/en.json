@@ -139,5 +139,22 @@
     "normal": "Normal",
     "overweight": "Overweight",
     "obese": "Obese"
+  },
+  "profile": {
+    "title": "My Profile",
+    "description": "View and update your personal information.",
+    "save_button": "Save Changes",
+    "saving": "Saving...",
+    "toast": {
+      "success_title": "Profile Updated",
+      "success_description": "Your information has been successfully updated.",
+      "error_title": "Update Failed",
+      "error_description": "Could not update your profile. Please try again."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your application settings.",
+    "content": "Settings page is under construction."
   }
 }

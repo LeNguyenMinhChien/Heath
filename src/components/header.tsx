@@ -150,8 +150,12 @@ export default function Header() {
                     </div>
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>{t('header.profile')}</DropdownMenuItem>
-                  <DropdownMenuItem>{t('header.settings')}</DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile">{t('header.profile')}</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/settings">{t('header.settings')}</Link>
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout}>
                     {t('header.logout')}

@@ -139,5 +139,22 @@
     "normal": "Bình thường",
     "overweight": "Thừa cân",
     "obese": "Béo phì"
+  },
+  "profile": {
+    "title": "Hồ sơ của tôi",
+    "description": "Xem và cập nhật thông tin cá nhân của bạn.",
+    "save_button": "Lưu thay đổi",
+    "saving": "Đang lưu...",
+    "toast": {
+      "success_title": "Hồ sơ đã được cập nhật",
+      "success_description": "Thông tin của bạn đã được cập nhật thành công.",
+      "error_title": "Cập nhật thất bại",
+      "error_description": "Không thể cập nhật hồ sơ của bạn. Vui lòng thử lại."
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "description": "Quản lý các cài đặt ứng dụng của bạn.",
+    "content": "Trang cài đặt đang được xây dựng."
   }
 }
